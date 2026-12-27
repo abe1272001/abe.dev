@@ -10,7 +10,10 @@ export default function AppPostCard(post: CoreContent<Post>) {
     <li className="border-t border-gray-200 py-4 first:border-t-0 dark:border-gray-700">
       <article>
         <h2 className="text-2xl leading-8 font-bold tracking-tight">
-          <Link href={post.path} className="text-gray-900 dark:text-gray-100">
+          <Link
+            href={`/${post.path}`}
+            className="text-gray-900 dark:text-gray-100"
+          >
             {post.title}
           </Link>
         </h2>

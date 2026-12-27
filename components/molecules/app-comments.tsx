@@ -7,7 +7,7 @@ import { useTheme } from 'next-themes'
 
 const AppComments = () => {
   const COMMENTS_ID = 'comments-container'
-  const { theme } = useTheme()
+  const { resolvedTheme } = useTheme()
 
   if (!siteMetadata.comments?.provider) {
     return null
@@ -28,7 +28,7 @@ const AppComments = () => {
         siteMetadata.comments.giscusConfig.metadata as BooleanString
       }
       inputPosition="top"
-      theme={theme}
+      theme={resolvedTheme}
       lang={siteMetadata.comments.giscusConfig.lang as string}
       loading="lazy"
     />
