@@ -6,7 +6,9 @@ import { genPageMetadata } from 'app/seo'
 import { allPosts } from 'contentlayer/generated'
 import { slug } from 'github-slugger'
 
+import AppPageTitle from '@/components/molecules/app-page-title'
 import AppPostCard from '@/components/molecules/app-post-card'
+import SectionContainer from '@/components/section-container'
 
 interface TagParams {
   tag: string
@@ -31,14 +33,20 @@ export const generateStaticParams = async (): Promise<TagParams[]> => {
   return Array.from(new Set(tags)).map((tag) => ({ tag }))
 }
 
+/** The tag as written in the posts, e.g. `Vue` for `vue`. */
+function getTagName(tag: string) {
+  const names = getPostsByTag(tag).flatMap((post) => post.tags)
+  return names.find((name) => slug(name) === tag) ?? tag
+}
+
 export async function generateMetadata({
   params,
 }: TagPageProps): Promise<Metadata> {
-  const tag = decodeURIComponent((await params).tag)
+  const name = getTagName(decodeURIComponent((await params).tag))
 
   return genPageMetadata({
-    title: `#${tag}`,
-    description: `Posts tagged with ${tag}`,
+    title: `#${name}`,
+    description: `Posts tagged with ${name}`,
   })
 }
 
@@ -49,23 +57,19 @@ export default async function TagPage({ params }: TagPageProps) {
   if (!posts.length) return notFound()
 
   return (
-    <>
-      <div className="pt-6 pb-8">
-        <h1 className="text-3xl leading-9 font-extrabold text-gray-900 uppercase sm:leading-10 md:text-4xl md:leading-10 dark:text-gray-100">
-          #{tag}
-        </h1>
-        <Link
-          href="/tags"
-          className="mt-2 inline-block text-sm font-medium text-primary-500 hover:text-primary-600 dark:hover:text-primary-400"
-        >
-          &larr; All Tags
-        </Link>
-      </div>
-      <ul className="mt-4 flex flex-col gap-2">
+    <SectionContainer>
+      <AppPageTitle>#{getTagName(tag)}</AppPageTitle>
+      <Link
+        href="/tags"
+        className="mt-5 mb-12 inline-block font-medium text-accent-text underline-offset-4 hover:underline"
+      >
+        &larr; All Tags
+      </Link>
+      <ul>
         {posts.map((post) => (
-          <AppPostCard key={post.slug} {...post} />
+          <AppPostCard key={post.slug} post={post} />
         ))}
       </ul>
-    </>
+    </SectionContainer>
   )
 }

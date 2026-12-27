@@ -28,15 +28,16 @@ const ScrollTopAndComment = () => {
   return (
     <div
       className={cn(
-        'fixed right-8 bottom-8 hidden flex-col gap-3',
-        show ? 'md:flex' : 'md:hidden'
+        // Sticky, not fixed, so the buttons stop above the footer
+        'pointer-events-none sticky bottom-8 z-10 -mt-24 mr-8 ml-auto hidden h-24 w-fit flex-col justify-end gap-3 md:flex',
+        !show && 'invisible'
       )}
     >
       {siteMetadata.comments?.provider && (
         <button
           aria-label="Scroll To Comment"
           onClick={handleScrollToComment}
-          className="rounded-full bg-gray-200 p-2 text-gray-500 transition-all hover:bg-gray-300 dark:bg-gray-700 dark:text-gray-400 dark:hover:bg-gray-600"
+          className="pointer-events-auto rounded-full border border-line bg-paper p-2.5 transition-colors hover:text-accent-text"
         >
           <MessageSquareMoreIcon className="size-5" />
         </button>
@@ -44,7 +45,7 @@ const ScrollTopAndComment = () => {
       <button
         aria-label="Scroll To Top"
         onClick={handleScrollTop}
-        className="rounded-full bg-gray-200 p-2 text-gray-500 transition-all hover:bg-gray-300 dark:bg-gray-700 dark:text-gray-400 dark:hover:bg-gray-600"
+        className="pointer-events-auto rounded-full border border-line bg-paper p-2.5 transition-colors hover:text-accent-text"
       >
         <ArrowUp className="size-5" />
       </button>

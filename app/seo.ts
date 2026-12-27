@@ -24,7 +24,7 @@ export function genPageMetadata({
       url: './',
       siteName: siteMetadata.title,
       images: image ? [image] : [siteMetadata.socialBanner],
-      locale: 'en_US',
+      locale: siteMetadata.locale,
       type: 'website',
     },
     twitter: {

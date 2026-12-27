@@ -1,31 +1,38 @@
 import Link from 'next/link'
 import { CoreContent } from '@/utils/contentlayer'
 import { Post } from 'contentlayer/generated'
-import { format, parseISO } from 'date-fns'
 
-import AppPostTag from '@/components/molecules/app-post-tag'
+import { formatDate } from '@/lib/utils'
+import AppPostTags from '@/components/molecules/app-post-tags'
 
-export default function AppPostCard(post: CoreContent<Post>) {
+interface Props {
+  post: CoreContent<Post>
+  heading?: 'h2' | 'h3'
+}
+
+export default function AppPostCard({ post, heading: Heading = 'h2' }: Props) {
   return (
-    <li className="border-t border-gray-200 py-4 first:border-t-0 dark:border-gray-700">
-      <article>
-        <h2 className="text-2xl leading-8 font-bold tracking-tight">
-          <Link
-            href={`/${post.path}`}
-            className="text-gray-900 dark:text-gray-100"
-          >
-            {post.title}
-          </Link>
-        </h2>
-        <div className="my-2 flex flex-wrap gap-2">
-          {post.tags.map((tag) => (
-            <AppPostTag key={tag} text={tag} />
-          ))}
-        </div>
-        <time dateTime={post.date} className="mb-2 block text-xs text-gray-600">
-          {format(parseISO(post.date), 'LLLL d, yyyy')}
+    <li className="line-row">
+      <article className="flex flex-col gap-x-8 gap-y-2 pt-8 pb-9 md:flex-row">
+        <time
+          dateTime={post.date}
+          className="shrink-0 pt-1 text-base font-medium text-soft md:w-1/4"
+        >
+          {formatDate(post.date)}
         </time>
-        <p className="text-sm">{post.summary}</p>
+        <div className="min-w-0 flex-1">
+          <Heading className="text-[clamp(1.4375rem,2.5vw,1.875rem)] leading-snug font-bold tracking-[-0.02em]">
+            {/* The link covers the whole row; tags sit above it */}
+            <Link
+              href={`/${post.path}`}
+              className="after:absolute after:inset-0"
+            >
+              {post.title}
+            </Link>
+          </Heading>
+          {post.summary && <p className="mt-2 text-soft">{post.summary}</p>}
+          <AppPostTags tags={post.tags} className="relative z-1 mt-2 w-fit" />
+        </div>
       </article>
     </li>
   )

@@ -1,45 +1,59 @@
 import Link from 'next/link'
 import { genPageMetadata } from '@/app/seo'
-import tagData from 'app/tag-data.json'
+import { allCoreContent } from '@/utils/contentlayer'
+import { allPosts } from 'contentlayer/generated'
 import { slug } from 'github-slugger'
 
-import AppPostTag from '@/components/molecules/app-post-tag'
+import AppPageTitle from '@/components/molecules/app-page-title'
+import SectionContainer from '@/components/section-container'
 
 export const metadata = genPageMetadata({
   title: 'Tags',
   description: 'Things I blog about',
 })
 
-export default async function Page() {
-  const tagCounts = tagData as Record<string, number>
-  const tagKeys = Object.keys(tagCounts)
-  const sortedTags = tagKeys.sort((a, b) => tagCounts[b] - tagCounts[a])
+function countTags() {
+  const counts = new Map<string, { name: string; count: number }>()
+  for (const name of allCoreContent(allPosts).flatMap((post) => post.tags)) {
+    const key = slug(name)
+    const count = (counts.get(key)?.count ?? 0) + 1
+    counts.set(key, { name, count })
+  }
+  return Array.from(counts, ([key, tag]) => ({ key, ...tag })).sort(
+    (a, b) => b.count - a.count
+  )
+}
+
+export default function TagsPage() {
+  const tags = countTags()
+  const most = tags[0]?.count ?? 1
+
   return (
-    <>
-      <div className="flex flex-col items-start justify-start divide-y divide-gray-200 md:mt-24 md:flex-row md:items-center md:justify-center md:space-x-6 md:divide-y-0 dark:divide-gray-700">
-        <div className="space-x-2 pt-6 pb-8 md:space-y-5">
-          <h1 className="text-3xl leading-9 font-extrabold text-gray-900 sm:text-4xl sm:leading-10 md:border-r-2 md:px-6 md:text-6xl md:leading-14 dark:text-gray-100">
-            Tags
-          </h1>
-        </div>
-        <div className="flex max-w-lg flex-wrap gap-3">
-          {tagKeys.length === 0 && 'No tags found.'}
-          {sortedTags.map((t) => {
-            return (
-              <div key={t} className="my-2">
-                <AppPostTag text={t} />
-                <Link
-                  href={`/tags/${slug(t)}`}
-                  className="ml-1 text-sm font-semibold text-gray-600 uppercase dark:text-gray-300"
-                  aria-label={`View posts tagged ${t}`}
-                >
-                  {` (${tagCounts[t]})`}
-                </Link>
-              </div>
-            )
-          })}
-        </div>
-      </div>
-    </>
+    <SectionContainer>
+      <AppPageTitle>Tags</AppPageTitle>
+      <ul className="mt-12">
+        {tags.map(({ key, name, count }) => (
+          <li key={key}>
+            <Link href={`/tags/${key}`} className="group block pt-5">
+              <span className="flex items-baseline justify-between gap-6">
+                <span className="text-[clamp(1.4375rem,2.5vw,1.875rem)] font-bold tracking-[-0.02em] transition-colors group-hover:text-accent-text">
+                  {name}
+                </span>
+                <span className="text-base font-medium text-soft">
+                  ({count})
+                </span>
+              </span>
+              {/* The longer the line, the more posts it has */}
+              <span className="mt-4 block border-b border-line">
+                <span
+                  className="-mb-0.5 block h-0.75 bg-accent"
+                  style={{ width: `${(count / most) * 100}%` }}
+                />
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </SectionContainer>
   )
 }

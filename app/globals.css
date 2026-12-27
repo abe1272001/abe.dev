@@ -2,6 +2,37 @@
 
 @config '../tailwind.config.js';
 
+/* One style for the whole site: black, white, one pink, and a line that runs
+   through every page. */
+:root {
+  --paper: #ffffff;
+  --ink: #111111;
+  --soft: #5b6270;
+  --line: #d9dce1;
+  --accent: #f6339a;
+  --accent-text: #c8106f;
+  --code: #1c1c1e;
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.dark {
+  --paper: #111111;
+  --ink: #fafafa;
+  --soft: #a3a8b3;
+  --line: #3a3b3f;
+  --accent: #ff4fab;
+  --accent-text: #ff6fba;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+}
+
 /*
   The default border color has changed to `currentcolor` in Tailwind CSS v4,
   so we've added these compatibility styles to make sure everything still
@@ -16,13 +47,77 @@
   ::before,
   ::backdrop,
   ::file-selector-button {
-    border-color: theme('colors.gray.200');
+    border-color: var(--line);
   }
 
   /* Tailwind CSS v4 no longer sets a pointer cursor on buttons */
   button:not(:disabled),
   [role='button']:not(:disabled) {
     cursor: pointer;
+  }
+
+  body {
+    @apply bg-paper font-sans text-lg/relaxed text-ink;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: #111111;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+  }
+}
+
+/* A divider that turns pink from the left when its row is pointed at */
+
+.line-row {
+  position: relative;
+  border-top: 1px solid var(--line);
+}
+
+.line-row::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s var(--ease);
+}
+
+.line-row:has(:focus-visible)::before {
+  transform: scaleX(1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .line-row:hover::before {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .line-row::before {
+    transition: none;
   }
 }
 
@@ -38,7 +133,7 @@
 /* rehype-code-titles */
 
 .rehype-code-title {
-  @apply rounded-t-lg bg-gray-200 px-5 py-3 font-mono text-sm font-bold text-gray-800 dark:bg-gray-900 dark:text-gray-200;
+  @apply rounded-t-lg bg-[#2a2a2d] px-5 py-3 font-mono text-sm font-bold text-gray-200;
 }
 
 .rehype-code-title + div > pre[class*='language-'] {
@@ -64,6 +159,40 @@
 }
 
 .anchor:after {
-  @apply text-gray-300 dark:text-gray-600;
+  @apply text-accent-text;
   content: '#';
+}
+
+/* Articles */
+
+.prose {
+  --tw-prose-body: var(--ink);
+  --tw-prose-headings: var(--ink);
+  --tw-prose-links: var(--accent-text);
+  --tw-prose-bold: var(--ink);
+  --tw-prose-counters: var(--soft);
+  --tw-prose-bullets: var(--soft);
+  --tw-prose-hr: var(--line);
+  --tw-prose-quotes: var(--soft);
+  --tw-prose-quote-borders: var(--accent);
+  --tw-prose-captions: var(--soft);
+  --tw-prose-code: var(--accent-text);
+  --tw-prose-th-borders: var(--line);
+  --tw-prose-td-borders: var(--line);
+}
+
+.prose > :first-child > img {
+  margin-top: 0;
+}
+
+.prose pre[class*='language-'] {
+  background: var(--code);
+  border-radius: 6px;
+}
+
+/* Home page: the plain line shown when WebGL is not available */
+
+.silk[data-plain] {
+  background: linear-gradient(var(--line), var(--line)) center / 100% 1px
+    no-repeat;
 }

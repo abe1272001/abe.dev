@@ -7,18 +7,16 @@ interface Props {
 
 export default function AuthorLayout({ children }: Props) {
   return (
-    <>
-      <div className="divide-y divide-gray-200 dark:divide-gray-700">
+    <div className="mx-auto max-w-3xl px-4 py-3 sm:px-6 xl:max-w-5xl xl:px-0">
+      <div className="divide-y divide-line">
         <div className="space-y-2 pt-6 pb-8 md:space-y-5">
-          <h1 className="text-3xl leading-9 font-extrabold text-gray-900 sm:text-3xl sm:leading-10 md:text-4xl md:leading-14 dark:text-gray-100">
+          <h1 className="text-3xl leading-9 font-extrabold sm:text-3xl sm:leading-10 md:text-4xl md:leading-14">
             About Me
           </h1>
           <p>{siteMetadata.description}</p>
         </div>
-        <div className="prose max-w-none py-8 xl:col-span-2 dark:prose-invert">
-          {children}
-        </div>
+        <div className="prose max-w-none py-8 xl:col-span-2">{children}</div>
       </div>
-    </>
+    </div>
   )
 }

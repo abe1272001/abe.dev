@@ -27,7 +27,13 @@ module.exports = {
         14: '3.5rem',
       },
       fontFamily: {
-        sans: ['var(--font-roboto)', ...fontFamily.sans],
+        sans: [
+          'var(--font-roboto)',
+          'var(--font-noto-sans-tc)',
+          'PingFang TC',
+          ...fontFamily.sans,
+        ],
+        mono: ['var(--font-roboto-mono)', ...fontFamily.mono],
       },
       colors: {
         primary: colors.pink,
@@ -38,56 +44,29 @@ module.exports = {
         70: '70',
         80: '80',
       },
-      typography: (theme) => ({
+      typography: {
         DEFAULT: {
           css: {
+            fontSize: '1.1875rem',
+            lineHeight: '1.9',
+            maxWidth: '40em',
             a: {
-              color: theme('colors.primary.500'),
-              '&:hover': {
-                color: `${theme('colors.primary.600')}`,
-              },
-
-              code: { color: theme('colors.primary.400') },
+              textUnderlineOffset: '0.25em',
+              textDecorationThickness: '1px',
+              '&:hover': { textDecorationThickness: '3px' },
             },
-            'h1,h2': {
-              fontWeight: '700',
-              letterSpacing: theme('letterSpacing.tight'),
+            'h1,h2,h3': {
+              fontWeight: '800',
+              letterSpacing: '-0.03em',
+              lineHeight: '1.35',
             },
-            h3: {
-              fontWeight: '600',
-            },
-            code: {
-              color: theme('colors.indigo.500'),
-              backgroundColor: theme('colors.gray.100'),
-              paddingLeft: '4px',
-              paddingRight: '4px',
-              paddingTop: '2px',
-              paddingBottom: '2px',
-              borderRadius: '0.25rem',
-            },
-            'code::before': {
-              content: 'none',
-            },
-            'code::after': {
-              content: 'none',
-            },
+            blockquote: { fontStyle: 'normal', fontWeight: '400' },
+            code: { fontWeight: '400' },
+            'code::before': { content: 'none' },
+            'code::after': { content: 'none' },
           },
         },
-        invert: {
-          css: {
-            a: {
-              color: theme('colors.primary.500'),
-              '&:hover': {
-                color: `${theme('colors.primary.400')}`,
-              },
-              code: { color: theme('colors.primary.400') },
-            },
-            'h1,h2,h3,h4,h5,h6': {
-              color: theme('colors.gray.100'),
-            },
-          },
-        },
-      }),
+      },
     },
   },
   plugins: [require('tailwindcss-animate'), require('@tailwindcss/typography')],
