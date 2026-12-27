@@ -46,7 +46,7 @@ module.exports = {
               '&:hover': {
                 color: `${theme('colors.primary.600')}`,
               },
-              // eslint-disable-next-line sonarjs/no-duplicate-string
+
               code: { color: theme('colors.primary.400') },
             },
             'h1,h2': {

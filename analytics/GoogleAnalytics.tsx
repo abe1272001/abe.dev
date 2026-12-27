@@ -31,7 +31,6 @@ export const logEvent = (
   label: string,
   value: string
 ) => {
-  // eslint-disable-next-line @typescript-eslint/ban-ts-comment
   window.gtag?.('event', action, {
     event_category: category,
     event_label: label,

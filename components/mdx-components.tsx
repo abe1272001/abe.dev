@@ -17,5 +17,7 @@ interface MdxProps {
 export function MDXRenderer({ code }: MdxProps) {
   const MDXContent = useMDXComponent(code)
 
+  // useMDXComponent memoizes the component by `code`, so it is stable
+  // eslint-disable-next-line react-hooks/static-components
   return <MDXContent components={mdxComponents} />
 }

@@ -32,9 +32,9 @@ export const CustomPre = ({ children, className, ...props }: Props) => {
       <pre
         {...props}
         ref={preRef}
-        className={cn(className, 'focus:outline-none')}
+        className={cn(className, 'focus:outline-hidden')}
       >
-        <div className="absolute right-0 top-0 m-2 flex items-center space-x-2">
+        <div className="absolute top-0 right-0 m-2 flex items-center space-x-2">
           <span
             className={cn('hidden text-xs text-green-400 fade-in', {
               'group-hover:flex': copied,
@@ -47,10 +47,10 @@ export const CustomPre = ({ children, className, ...props }: Props) => {
             onClick={onClick}
             disabled={copied}
             className={cn(
-              'hidden rounded-md border bg-transparent p-2 transition fade-in focus:outline-none group-hover:flex',
+              'hidden rounded-md border bg-transparent p-2 transition fade-in group-hover:flex focus:outline-hidden',
               {
                 'border-green-400': copied,
-                'hover:border-gray-500 focus:ring-4 focus:ring-gray-200 focus:ring-opacity-50 dark:border-gray-700 dark:hover:border-gray-400':
+                'hover:border-gray-500 focus:ring-4 focus:ring-gray-200/50 dark:border-gray-700 dark:hover:border-gray-400':
                   !copied,
               }
             )}
@@ -64,13 +64,13 @@ export const CustomPre = ({ children, className, ...props }: Props) => {
               <Copy
                 className={cn(
                   { block: !copied, hidden: copied },
-                  'pointer-events-none h-4 w-4'
+                  'pointer-events-none size-4'
                 )}
               />
               <Check
                 className={cn(
                   { block: copied, hidden: !copied },
-                  'pointer-events-none h-4 w-4'
+                  'pointer-events-none size-4'
                 )}
               />
             </div>
