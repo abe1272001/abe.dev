@@ -1,4 +1,3 @@
-import React from 'react'
 import Link from 'next/link'
 import headerNavLinks from '@/data/headerNavLinks'
 import siteMetadata from '@/data/siteMetadata'
@@ -8,25 +7,24 @@ import { ThemeSwitcher } from '@/components/theme-switcher'
 
 export default function Header() {
   return (
-    <header className="flex h-(--header-height) items-center justify-between py-4">
-      <Link className="text-2xl font-bold" href="/">
+    <header className="relative z-30 mx-auto flex w-full max-w-300 flex-wrap items-center justify-between gap-x-8 gap-y-1 p-6">
+      <Link className="text-[1.375rem] font-bold tracking-[-0.02em]" href="/">
         {siteMetadata.headerTitle}
       </Link>
-
-      <div className="flex items-center gap-3 leading-5 sm:gap-9">
-        <div className="no-scrollbar hidden items-center space-x-4 overflow-x-auto sm:flex sm:space-x-6 md:max-w-72 lg:max-w-96">
+      <div className="flex items-center gap-4 sm:gap-6">
+        <nav className="hidden gap-6 text-base font-medium sm:flex">
           {headerNavLinks
             .filter((link) => link.href !== '/')
             .map((link) => (
               <Link
-                key={link.title}
+                key={link.href}
                 href={link.href}
-                className="block font-medium text-gray-900 hover:text-primary-500 dark:text-gray-100 dark:hover:text-primary-400"
+                className="py-2 transition-colors hover:text-accent-text"
               >
                 {link.title}
               </Link>
             ))}
-        </div>
+        </nav>
         <ThemeSwitcher />
         <AppMobileNav />
       </div>

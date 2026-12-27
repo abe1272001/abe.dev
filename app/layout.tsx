@@ -3,22 +3,35 @@ import '@/css/prism-plus.css'
 import '@/css/prism-one-dark.css'
 
 import type { Metadata } from 'next'
-import { Roboto } from 'next/font/google'
+import { Noto_Sans_TC, Roboto, Roboto_Mono } from 'next/font/google'
 import siteMetadata from '@/data/siteMetadata'
 import { Analytics as VercelAnalytics } from '@vercel/analytics/react'
 import { Analytics, AnalyticsConfig } from 'analytics'
 
 import { Footer } from '@/components/footer'
 import Header from '@/components/header'
-import SectionContainer from '@/components/section-container'
 import { TailwindIndicator } from '@/components/tailwind-indicator'
 import { ThemeProvider } from '@/components/theme-provider'
 
 const roboto = Roboto({
-  weight: ['300', '400', '500', '700'],
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-roboto',
+})
+
+// Split into many small files; the browser only fetches the characters it needs
+const notoSansTC = Noto_Sans_TC({
+  subsets: ['latin'],
+  display: 'swap',
+  preload: false,
+  variable: '--font-noto-sans-tc',
+})
+
+const robotoMono = Roboto_Mono({
+  subsets: ['latin'],
+  display: 'swap',
+  preload: false,
+  variable: '--font-roboto-mono',
 })
 
 const basePath = process.env.BASE_PATH || ''
@@ -104,25 +117,23 @@ export default function RootLayout({
 }) {
   return (
     <html
-      lang="en"
+      lang={siteMetadata.language}
       suppressHydrationWarning
-      className="scroll-smooth"
+      className={`scroll-smooth ${roboto.variable} ${notoSansTC.variable} ${robotoMono.variable}`}
       data-scroll-behavior="smooth"
     >
-      <body className={roboto.className}>
+      <body>
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
           enableSystem
           disableTransitionOnChange
         >
-          <SectionContainer>
+          <div className="flex min-h-svh flex-col">
             <Header />
-            <main className="min-h-[calc(100vh-var(--header-height)-var(--footer-height))] py-3">
-              {children}
-            </main>
+            <main className="flex-1 overflow-x-clip">{children}</main>
             <Footer />
-          </SectionContainer>
+          </div>
           <TailwindIndicator />
         </ThemeProvider>
         <VercelAnalytics />

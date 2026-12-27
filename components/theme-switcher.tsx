@@ -1,35 +1,29 @@
 'use client'
 
-import { useSyncExternalStore } from 'react'
-import { MoonIcon, SunIcon } from 'lucide-react'
 import { useTheme } from 'next-themes'
 
-const subscribe = () => () => {}
-
 export function ThemeSwitcher() {
-  // false on the server and during hydration, true afterwards
-  const mounted = useSyncExternalStore(
-    subscribe,
-    () => true,
-    () => false
-  )
-
   // `theme` may be 'system', so compare against what is actually shown
   const { resolvedTheme, setTheme } = useTheme()
 
-  if (!mounted) return null
-
   return (
     <button
+      type="button"
+      aria-label="Toggle mode"
       onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
-      className="flex size-8 items-center justify-center"
+      className="-mr-2.5 grid size-11 place-items-center transition-transform active:scale-94"
     >
-      <span className="sr-only">Toggle mode</span>
-      {resolvedTheme === 'dark' ? (
-        <SunIcon className="size-6" />
-      ) : (
-        <MoonIcon className="size-6" />
-      )}
+      <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5.5">
+        <circle
+          cx="12"
+          cy="12"
+          r="8.5"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+        />
+        <path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" />
+      </svg>
     </button>
   )
 }

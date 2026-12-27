@@ -2,7 +2,9 @@ import { allCoreContent, sortPosts } from '@/utils/contentlayer'
 import { genPageMetadata } from 'app/seo'
 import { allPosts } from 'contentlayer/generated'
 
+import AppPageTitle from '@/components/molecules/app-page-title'
 import AppPostCard from '@/components/molecules/app-post-card'
+import SectionContainer from '@/components/section-container'
 
 export const metadata = genPageMetadata({ title: 'Posts' })
 
@@ -10,15 +12,13 @@ export default function PostsPage() {
   const posts = allCoreContent(sortPosts(allPosts))
 
   return (
-    <>
-      <h1 className="pt-6 pb-8 text-3xl leading-9 font-extrabold text-gray-900 sm:text-3xl sm:leading-10 md:text-4xl md:leading-10 dark:text-gray-100">
-        All Posts 👇🏽
-      </h1>
-      <ul className="mt-4 flex flex-col gap-2">
-        {posts.map((post, idx) => (
-          <AppPostCard key={idx} {...post} />
+    <SectionContainer>
+      <AppPageTitle>All Posts</AppPageTitle>
+      <ul className="mt-12">
+        {posts.map((post) => (
+          <AppPostCard key={post.slug} post={post} />
         ))}
       </ul>
-    </>
+    </SectionContainer>
   )
 }
