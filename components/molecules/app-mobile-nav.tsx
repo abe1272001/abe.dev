@@ -27,7 +27,7 @@ const AppMobileNav = () => {
     <div className="sm:hidden">
       <button
         type="button"
-        className="size-8 rounded"
+        className="size-8 rounded-sm"
         aria-label="Toggle Menu"
         onClick={toggleMenu}
       >
@@ -35,7 +35,7 @@ const AppMobileNav = () => {
       </button>
       <AnimatePresence>
         <motion.div
-          className="fixed left-0 top-0 z-10 block size-full bg-gray-200 opacity-95 dark:bg-gray-800"
+          className="fixed top-0 left-0 z-10 block size-full bg-gray-200 opacity-95 dark:bg-gray-800"
           animate={isOpen ? 'open' : 'closed'}
           initial="closed"
           exit="closed"
@@ -62,7 +62,7 @@ const AppMobileNav = () => {
         >
           <button
             type="button"
-            className="fixed right-4 top-4 size-8 rounded"
+            className="fixed top-4 right-4 size-8 rounded-sm"
             aria-label="Toggle Menu"
             onClick={toggleMenu}
           >

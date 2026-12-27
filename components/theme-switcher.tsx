@@ -1,17 +1,20 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useSyncExternalStore } from 'react'
 import { MoonIcon, SunIcon } from 'lucide-react'
 import { useTheme } from 'next-themes'
 
+const subscribe = () => () => {}
+
 export function ThemeSwitcher() {
-  const [mounted, setMounted] = useState(false)
+  // false on the server and during hydration, true afterwards
+  const mounted = useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => false
+  )
 
   const { theme, setTheme } = useTheme()
-
-  useEffect(() => {
-    setMounted(true)
-  }, [])
 
   if (!mounted) return null
 

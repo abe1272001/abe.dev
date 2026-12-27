@@ -1,4 +1,3 @@
-/* eslint-disable quotes */
 const siteMetadata = {
   title: "Abe's Blog",
   author: 'Abe Chen',

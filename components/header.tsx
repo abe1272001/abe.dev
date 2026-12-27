@@ -8,12 +8,12 @@ import { ThemeSwitcher } from '@/components/theme-switcher'
 
 export default function Header() {
   return (
-    <header className="flex h-[var(--header-height)] items-center justify-between py-4">
+    <header className="flex h-(--header-height) items-center justify-between py-4">
       <Link className="text-2xl font-bold" href="/">
         {siteMetadata.headerTitle}
       </Link>
 
-      <div className="flex items-center gap-3 leading-5 sm:space-x-6">
+      <div className="flex items-center gap-3 leading-5 sm:gap-9">
         <div className="no-scrollbar hidden items-center space-x-4 overflow-x-auto sm:flex sm:space-x-6 md:max-w-72 lg:max-w-96">
           {headerNavLinks
             .filter((link) => link.href !== '/')

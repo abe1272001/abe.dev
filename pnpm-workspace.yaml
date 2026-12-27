@@ -1,0 +1,12 @@
+shamefullyHoist: true
+
+# Packages allowed (or not) to run install scripts
+allowBuilds:
+  '@parcel/watcher': false
+  contentlayer2: true
+  esbuild: true
+  protobufjs: false
+
+overrides:
+  # contentlayer2's OpenTelemetry packages do not support 1.10+
+  '@opentelemetry/api': ~1.9.0

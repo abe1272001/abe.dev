@@ -7,13 +7,15 @@ import { allPosts, Post } from 'contentlayer/generated'
 
 import { MDXRenderer } from '@/components/mdx-components'
 
-interface PostProps {
-  params: {
-    slug: string[]
-  }
+interface PostParams {
+  slug: string[]
 }
 
-async function getPostFromParams(params: PostProps['params']) {
+interface PostProps {
+  params: Promise<PostParams>
+}
+
+async function getPostFromParams(params: PostParams) {
   const slug = params.slug.join('/')
   const post = allPosts.find((post) => post.slug === slug)
 
@@ -24,7 +26,7 @@ async function getPostFromParams(params: PostProps['params']) {
   return post
 }
 
-export const generateStaticParams = async (): Promise<PostProps['params'][]> =>
+export const generateStaticParams = async (): Promise<PostParams[]> =>
   allPosts.map((post) => ({
     slug: post.slug.split('/'),
   }))
@@ -32,7 +34,7 @@ export const generateStaticParams = async (): Promise<PostProps['params'][]> =>
 export async function generateMetadata({
   params,
 }: PostProps): Promise<Metadata | undefined> {
-  const post = await getPostFromParams(params)
+  const post = await getPostFromParams(await params)
 
   if (!post) return
 
@@ -64,7 +66,8 @@ export async function generateMetadata({
 }
 
 const PostPage = async ({ params }: PostProps) => {
-  const slug = decodeURI(params.slug.join('/'))
+  const { slug: slugParts } = await params
+  const slug = decodeURI(slugParts.join('/'))
   const sortedCoreContents = allCoreContent(sortPosts(allPosts))
   const postIndex = sortedCoreContents.findIndex((p) => p.slug === slug)
   if (postIndex === -1) {

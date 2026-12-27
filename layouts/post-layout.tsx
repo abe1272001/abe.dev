@@ -44,14 +44,14 @@ export default function PostLayout({
           </p>
         </header>
         <hr className="my-6" />
-        <div className="prose mx-auto max-w-3xl dark:prose-invert">
+        <div className="mx-auto prose max-w-3xl dark:prose-invert">
           {children}
         </div>
         <footer className="mt-8 border-t border-gray-200 dark:border-gray-700">
-          <div className="divide-gray-200 text-sm font-medium leading-5 dark:divide-gray-700 xl:divide-y">
+          <div className="divide-gray-200 text-sm leading-5 font-medium xl:divide-y dark:divide-gray-700">
             {tags && (
               <div className="flex flex-col gap-3 py-4 xl:py-8">
-                <h2 className="text-xs uppercase text-gray-500 dark:text-gray-400">
+                <h2 className="text-xs text-gray-500 uppercase dark:text-gray-400">
                   Tags
                 </h2>
                 <div className="flex flex-wrap gap-2">
@@ -65,7 +65,7 @@ export default function PostLayout({
               <div className="flex justify-between gap-2 py-4">
                 {prev && prev.path && (
                   <div className="flex-1 text-left">
-                    <h2 className="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">
+                    <h2 className="text-xs tracking-wide text-gray-500 uppercase dark:text-gray-400">
                       Previous Article
                     </h2>
                     <div className="text-lg text-primary-500 hover:text-primary-600 dark:hover:text-primary-400">
@@ -75,7 +75,7 @@ export default function PostLayout({
                 )}
                 {next && next.path && (
                   <div className="flex-1 text-right">
-                    <h2 className="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">
+                    <h2 className="text-xs tracking-wide text-gray-500 uppercase dark:text-gray-400">
                       Next Article
                     </h2>
                     <div className="text-lg text-primary-500 hover:text-primary-600 dark:hover:text-primary-400">

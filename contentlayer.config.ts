@@ -139,6 +139,8 @@ export const Author = defineDocumentType(() => ({
 
 export default makeSource({
   contentDirPath: 'data',
+  // Aliases are set through `paths`; TypeScript 6 deprecates `baseUrl`
+  disableImportAliasWarning: true,
   documentTypes: [Post, Author],
   mdx: {
     remarkPlugins: [remarkGfm, remarkMath, remarkAlert],
