@@ -107,6 +107,7 @@ export const Post = defineDocumentType(() => ({
         author: {
           '@type': 'Person',
           name: siteMetadata.author,
+          url: siteMetadata.siteUrl,
         },
         headline: doc.title,
         datePublished: doc.date,

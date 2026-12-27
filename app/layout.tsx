@@ -39,7 +39,7 @@ const basePath = process.env.BASE_PATH || ''
 export const metadata: Metadata = {
   metadataBase: new URL(siteMetadata.siteUrl),
   title: {
-    default: `${siteMetadata.title} | ${siteMetadata.author}`,
+    default: `${siteMetadata.title} | ${siteMetadata.tagline}`,
     template: `%s | ${siteMetadata.author}`,
   },
   description: siteMetadata.description,
@@ -78,7 +78,7 @@ export const metadata: Metadata = {
   },
   manifest: `${basePath}/static/favicons/site.webmanifest`,
   openGraph: {
-    title: siteMetadata.title,
+    title: `${siteMetadata.title} | ${siteMetadata.tagline}`,
     description: siteMetadata.description,
     url: `${basePath}/`,
     siteName: siteMetadata.title,
@@ -104,7 +104,7 @@ export const metadata: Metadata = {
     },
   },
   twitter: {
-    title: siteMetadata.title,
+    title: `${siteMetadata.title} | ${siteMetadata.tagline}`,
     card: 'summary_large_image',
     images: [siteMetadata.socialBanner],
   },

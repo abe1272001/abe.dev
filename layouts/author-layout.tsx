@@ -1,5 +1,4 @@
 import { ReactNode } from 'react'
-import siteMetadata from '@/data/siteMetadata'
 
 interface Props {
   children: ReactNode
@@ -13,7 +12,6 @@ export default function AuthorLayout({ children }: Props) {
           <h1 className="text-3xl leading-9 font-extrabold sm:text-3xl sm:leading-10 md:text-4xl md:leading-14">
             About Me
           </h1>
-          <p>{siteMetadata.description}</p>
         </div>
         <div className="prose max-w-none py-8 xl:col-span-2">{children}</div>
       </div>
