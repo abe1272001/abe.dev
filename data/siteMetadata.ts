@@ -8,7 +8,7 @@ const siteMetadata = {
   language: 'zh-Hant', // for SEO
   locale: 'zh_TW', // for Open Graph
   theme: 'system', // system, dark or light
-  siteUrl: 'https://abechen.net',
+  siteUrl: 'https://abechen.com',
   siteRepo: 'https://github.com/abe1272001/abe.dev',
   siteLogo: `${process.env.BASE_PATH || ''}/static/images/logo.png`,
   socialBanner: `${process.env.BASE_PATH || ''}/static/images/og-image.png`,

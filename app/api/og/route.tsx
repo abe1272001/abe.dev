@@ -39,7 +39,7 @@ export async function GET() {
             fontSize: 20,
           }}
         >
-          abechen.net
+          abechen.com
         </span>
       </div>
       <div
