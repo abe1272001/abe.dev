@@ -13,7 +13,7 @@ export default function HomePage() {
   return (
     <>
       <div className="pointer-events-none relative mx-auto max-w-300 px-6 pt-11">
-        <h1 className="leading-0.98 ml-[-0.05em] text-[clamp(3.125rem,12.4vw,10.5rem)] font-extrabold tracking-[-0.04em]">
+        <h1 className="ml-[-0.05em] text-[clamp(3.125rem,12.4vw,10.5rem)] leading-display font-extrabold tracking-[-0.04em]">
           Hello, I am Abe
         </h1>
         <p className="mt-7 text-[clamp(1.1875rem,1.9vw,1.5rem)] font-medium">
