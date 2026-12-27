@@ -3,6 +3,7 @@ import { allCoreContent, sortPosts } from '@/utils/contentlayer'
 import { allPosts } from 'contentlayer/generated'
 
 import AppPostCard from '@/components/molecules/app-post-card'
+import PersonJsonLd from '@/components/person-json-ld'
 import Silk from '@/components/silk/silk'
 
 const MAX_POSTS = 5
@@ -12,12 +13,13 @@ export default function HomePage() {
 
   return (
     <>
+      <PersonJsonLd />
       <div className="pointer-events-none relative mx-auto max-w-300 px-6 pt-11">
         <h1 className="ml-[-0.05em] text-[clamp(3.125rem,12.4vw,10.5rem)] leading-display font-extrabold tracking-[-0.04em]">
           Hello, I am Abe
         </h1>
         <p className="mt-7 text-[clamp(1.1875rem,1.9vw,1.5rem)] font-medium">
-          這裡是我的個人網站，我會在這裡分享我的想法和技術知識。
+          我是軟體工程師，專注 AI agent。
         </p>
       </div>
       <Silk />

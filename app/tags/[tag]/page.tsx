@@ -46,7 +46,7 @@ export async function generateMetadata({
 
   return genPageMetadata({
     title: `#${name}`,
-    description: `Posts tagged with ${name}`,
+    description: `所有關於 ${name} 的文章。`,
   })
 }
 

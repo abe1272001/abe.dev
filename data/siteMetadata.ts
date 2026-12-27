@@ -1,10 +1,11 @@
 const siteMetadata = {
-  title: "Abe's Blog",
+  title: 'Abe Chen',
   author: 'Abe Chen',
   headerTitle: 'Abe Chen',
   avatarUrl: 'https://avatars.githubusercontent.com/u/46858104?v=4',
+  tagline: '軟體工程師，專注 AI agent',
   description:
-    '這裡是 Abe Chen 的個人網站。作為一名專注於細節、打造高品質產品的軟體工程師，我專精於前端開發，包括 JavaScript、TypeScript、React、Next.js、Vue.js 和 Nuxt.js 等技術。| The personal website of Abe Chen, a software engineer dedicated to crafting detailed, high-quality products. My expertise lies in front-end development, including technologies such as JavaScript, TypeScript, React, Next.js, Vue.js, and Nuxt.js.',
+    'Abe Chen（陳偉信）的個人網站。我是軟體工程師，專注 AI agent，在這裡分享我的想法和技術知識。',
   language: 'zh-Hant', // for SEO
   locale: 'zh_TW', // for Open Graph
   theme: 'system', // system, dark or light

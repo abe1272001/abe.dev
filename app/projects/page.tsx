@@ -5,14 +5,17 @@ import { formatDate } from '@/lib/utils'
 import AppPageTitle from '@/components/molecules/app-page-title'
 import SectionContainer from '@/components/section-container'
 
-export const metadata = genPageMetadata({ title: 'Projects' })
+export const metadata = genPageMetadata({
+  title: 'Projects',
+  description: 'Abe Chen 的作品與簡報，主題是 AI agent。',
+})
 
 export default function ProjectsPage() {
   return (
     <SectionContainer>
       <AppPageTitle>Projects</AppPageTitle>
       <ul className="mt-12">
-        {projectsData.map(({ title, date, href }) => (
+        {projectsData.map(({ title, description, date, href }) => (
           <li
             key={href}
             className="line-row flex flex-col gap-x-8 gap-y-2 pt-8 pb-9 md:flex-row"
@@ -34,6 +37,7 @@ export default function ProjectsPage() {
                   {title}
                 </a>
               </h2>
+              <p className="mt-2 text-soft">{description}</p>
               <p className="mt-2 text-base font-medium text-accent-text">
                 GitHub
               </p>

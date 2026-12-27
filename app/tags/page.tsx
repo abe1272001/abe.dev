@@ -9,7 +9,7 @@ import SectionContainer from '@/components/section-container'
 
 export const metadata = genPageMetadata({
   title: 'Tags',
-  description: 'Things I blog about',
+  description: '依主題找 Abe Chen 的文章。',
 })
 
 function countTags() {
