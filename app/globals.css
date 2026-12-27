@@ -31,6 +31,8 @@
   --color-line: var(--line);
   --color-accent: var(--accent);
   --color-accent-text: var(--accent-text);
+  --leading-display: 0.98;
+  --leading-title: 1.18;
 }
 
 /*
