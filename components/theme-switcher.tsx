@@ -14,17 +14,18 @@ export function ThemeSwitcher() {
     () => false
   )
 
-  const { theme, setTheme } = useTheme()
+  // `theme` may be 'system', so compare against what is actually shown
+  const { resolvedTheme, setTheme } = useTheme()
 
   if (!mounted) return null
 
   return (
     <button
-      onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
+      onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
       className="flex size-8 items-center justify-center"
     >
       <span className="sr-only">Toggle mode</span>
-      {theme === 'dark' ? (
+      {resolvedTheme === 'dark' ? (
         <SunIcon className="size-6" />
       ) : (
         <MoonIcon className="size-6" />
