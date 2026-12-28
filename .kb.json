@@ -1,5 +1,15 @@
 {
   "root": "docs/kb",
   "writePolicy": "project-only",
-  "allowPersonalRead": true
+  "allowPersonalRead": true,
+  "synonyms": {
+    "文章": ["mdx", "contentlayer"],
+    "留言": ["giscus"],
+    "動畫": ["silk", "webgl", "animation"],
+    "排版": ["prose", "typography", "行距"],
+    "行距": ["leading"],
+    "草稿": ["draft"],
+    "主題": ["resolvedtheme"],
+    "分享圖": ["og-image", "metadata"]
+  }
 }
