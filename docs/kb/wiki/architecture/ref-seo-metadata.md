@@ -14,6 +14,7 @@ watches:
   - app/layout.tsx
   - 'app/posts/[...slug]/page.tsx'
   - components/person-json-ld.tsx
+  - contentlayer.config.ts
   - data/siteMetadata.ts
 ---
 
@@ -35,6 +36,8 @@ watches:
 | ------------- | -------------------------------------------- | ----------- |
 | `Person`      | `components/person-json-ld.tsx`              | 首頁、About |
 | `BlogPosting` | `contentlayer.config.ts` 的 `structuredData` | 文章頁      |
+
+結構化資料的網址都要是完整網址。`BlogPosting` 的 `image` 會用 `siteUrl` 補成完整網址，所以文章的 `images` 可以寫 `/static/...`。
 
 ## 分享圖
 

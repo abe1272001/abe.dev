@@ -31,7 +31,7 @@ watches:
 | `summary` | 否   | 用於列表、meta description、RSS                               |
 | `draft`   | 否   | 見下方                                                        |
 | `lastmod` | 否   | 用於 sitemap 與結構化資料                                     |
-| `images`  | 否   | 只影響結構化資料的 `image`，不影響分享圖                      |
+| `images`  | 否   | 取第一張當結構化資料的 `image`，不影響分享圖                  |
 
 `layout`、`bibliography`、`canonicalUrl` 有定義，但目前沒有程式使用。
 

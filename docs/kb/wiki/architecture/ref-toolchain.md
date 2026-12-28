@@ -34,8 +34,9 @@ watches:
 
 ## 檢查機制
 
-- **build 不檢查型別**：`next.config.js` 設了 `ignoreBuildErrors: true`，部署成功不代表型別正確
-- repo 裡沒有 CI 設定，也沒有自動化測試；把關的是 pre-commit（`tsc`、`eslint --fix`、`prettier`）
+- **build 會檢查型別**：有型別錯誤時 `pnpm build` 會失敗，Vercel 部署也會停下。contentlayer 會先產生文章型別，所以全新環境也能檢查。不要加回 `ignoreBuildErrors`
+- build 不跑 lint。repo 裡沒有 CI 設定，也沒有自動化測試；lint 與格式靠 pre-commit（`tsc`、`eslint --fix`、`prettier`）
+- `pnpm format` 與 pre-commit 都會略過 `.prettierignore` 裡的路徑，包含 `docs/kb`
 - pre-commit 會**自動改寫**程式碼，commit 後值得再看一次 diff，見 [[ref-pitfalls]]
 - lint 目前是 0 個錯誤、13 個警告（2026-12-29），都是已知的
 
