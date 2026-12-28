@@ -9,6 +9,11 @@ summary: '還沒測過、沒接上或可以清掉的東西；處理完就從這�
 tags:
   - backlog
   - maintenance
+watches:
+  - contentlayer.config.ts
+  - data/siteMetadata.ts
+  - package.json
+  - app/api/og/route.tsx
 ---
 
 # 已知缺口

@@ -9,6 +9,10 @@ summary: '這個專案實際發生過的問題：症狀、原因與避免方式'
 tags:
   - pitfalls
   - debugging
+watches:
+  - app/globals.css
+  - .gitignore
+  - components/theme-switcher.tsx
 ---
 
 # 踩過的坑

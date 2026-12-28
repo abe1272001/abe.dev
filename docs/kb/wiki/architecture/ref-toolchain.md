@@ -9,6 +9,12 @@ summary: '常用指令、檢查機制，以及為什麼停在某些版本；升�
 tags:
   - tooling
   - dependencies
+watches:
+  - package.json
+  - pnpm-workspace.yaml
+  - next.config.js
+  - eslint.config.mjs
+  - lint-staged.config.js
 ---
 
 # 工具鏈與版本限制

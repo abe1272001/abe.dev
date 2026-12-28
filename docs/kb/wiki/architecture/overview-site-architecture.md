@@ -9,6 +9,10 @@ summary: 'abechen.com 的技術組成、頁面路由、目錄分工與改東西�
 tags:
   - nextjs
   - structure
+watches:
+  - app/layout.tsx
+  - app/sitemap.ts
+  - data/siteMetadata.ts
 ---
 
 # 網站架構總覽
