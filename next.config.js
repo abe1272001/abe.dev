@@ -6,11 +6,6 @@ const nextConfig = {
   // Do not generate AGENTS.md when running `next dev`
   agentRules: false,
   experimental: { agentUpgrade: false },
-  typescript: {
-    // Dangerously allow production builds to successfully complete even if
-    // your project has type errors.
-    ignoreBuildErrors: true,
-  },
 }
 
 module.exports = withContentlayer(nextConfig)
