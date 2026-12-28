@@ -34,7 +34,7 @@ watches:
 
 **複製程式碼時每行之間多一個空行**
 
-- 原因：`rehype-prism-plus` 的每一行是區塊元素，本身又帶換行，`innerText` 會算兩次
+- 原因：每一行如果是區塊元素，本身又帶換行，`innerText` 會算兩次
 - 避免：用 `textContent` 取程式碼，見 `components/mdx/Pre.tsx`
 
 ## 主題

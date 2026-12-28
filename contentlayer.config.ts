@@ -1,5 +1,7 @@
 import { writeFileSync } from 'fs'
 import path from 'path'
+import rehypeShiki from '@shikijs/rehype'
+import { transformerMetaHighlight } from '@shikijs/transformers'
 import { Post as PostType } from 'contentlayer/generated'
 import {
   ComputedFields,
@@ -14,7 +16,6 @@ import rehypeCodeTitles from 'rehype-code-titles'
 import rehypeKatex from 'rehype-katex'
 // import rehypeMermaid from 'rehype-mermaid'
 import rehypePresetMinify from 'rehype-preset-minify'
-import rehypePrismPlus from 'rehype-prism-plus'
 import rehypeSlug from 'rehype-slug'
 // Remark packages
 import remarkGfm from 'remark-gfm'
@@ -152,7 +153,26 @@ export default makeSource({
     rehypePlugins: [
       rehypeSlug,
       rehypeCodeTitles,
-      [rehypePrismPlus, { ignoreMissing: true }],
+      [
+        rehypeShiki,
+        {
+          theme: 'one-dark-pro',
+          colorReplacements: {
+            // The theme's background, replaced by the site's own
+            '#282c34': 'var(--code)',
+            // Comments, lighter so they stay readable
+            '#7f848e': '#9aa1ad',
+          },
+          // Load only the languages the posts use. Blocks with no language, or one
+          // Shiki does not know, are shown as plain text
+          lazy: true,
+          defaultLanguage: 'text',
+          fallbackLanguage: 'text',
+          transformers: [
+            transformerMetaHighlight({ className: 'highlight-line' }),
+          ],
+        },
+      ],
       rehypeKatex,
       // FIXME: Ask author
       // rehypeMermaid,

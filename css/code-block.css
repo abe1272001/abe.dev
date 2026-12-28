@@ -1,13 +1,12 @@
-/* Code blocks. rehype-prism-plus wraps every line in .code-line, which carries
-   the side padding so a highlighted line reaches both edges. */
+/* Code blocks. Shiki sets the colours inline at build time, see
+   contentlayer.config.ts. It wraps every line in .line, which carries the side
+   padding so a highlighted line reaches both edges. */
 
 .prose pre {
   margin: 0;
   padding: 1.125rem 0;
   overflow-x: auto;
   border-radius: 6px;
-  background: var(--code);
-  color: hsl(220, 14%, 78%);
   font-size: 0.9375rem;
   line-height: 1.65;
   tab-size: 2;
@@ -20,37 +19,22 @@
   min-width: 100%;
 }
 
-.code-line {
-  display: block;
+.prose pre .line {
+  /* Not block: the line breaks between lines would then show up as blank lines */
+  display: inline-block;
+  min-width: 100%;
   padding: 0 1.25rem;
 }
 
 /* The copy button is always visible on touch screens, so leave room to scroll
    the end of a line out from under it */
 @media (pointer: coarse) {
-  .code-line {
+  .prose pre .line {
     padding-right: 3.5rem;
   }
-}
-
-.code-line.inserted {
-  background: rgba(16, 185, 129, 0.2);
-}
-
-.code-line.deleted {
-  background: rgba(239, 68, 68, 0.2);
 }
 
 .highlight-line {
   background: rgba(255, 79, 171, 0.14);
   box-shadow: inset 3px 0 #ff4fab;
-}
-
-.line-number::before {
-  display: inline-block;
-  width: 1.5rem;
-  margin-right: 1rem;
-  text-align: right;
-  color: hsl(220, 10%, 60%);
-  content: attr(line);
 }

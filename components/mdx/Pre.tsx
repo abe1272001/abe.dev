@@ -21,7 +21,7 @@ export const CustomPre = (props: Props) => {
   }, [copied])
 
   const onClick = async () => {
-    // Not innerText, which doubles the line breaks between .code-line blocks
+    // Not innerText, which can add line breaks depending on how lines are laid out
     const code = preRef.current?.textContent
     if (!code) return
     await copyToClipboard(code)
