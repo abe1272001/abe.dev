@@ -9,6 +9,10 @@ summary: 'WebGL2 絲動畫的結構、時間軸、連續性原則、退路與調
 tags:
   - webgl
   - animation
+watches:
+  - components/silk/silk.tsx
+  - components/silk/silk-scene.ts
+  - components/silk/shaders.ts
 ---
 
 # 首頁絲動畫

@@ -9,6 +9,12 @@ summary: '標題、描述、分享圖、結構化資料、RSS 與 sitemap 的規
 tags:
   - seo
   - metadata
+watches:
+  - app/seo.ts
+  - app/layout.tsx
+  - 'app/posts/[...slug]/page.tsx'
+  - components/person-json-ld.tsx
+  - data/siteMetadata.ts
 ---
 
 # SEO 與 Metadata

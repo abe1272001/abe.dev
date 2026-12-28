@@ -9,6 +9,9 @@ summary: '全站只用黑、白、一個粉紅和一條線；token 定義、元�
 tags:
   - design
   - tailwind
+watches:
+  - app/globals.css
+  - tailwind.config.js
 ---
 
 # 設計系統：一條線

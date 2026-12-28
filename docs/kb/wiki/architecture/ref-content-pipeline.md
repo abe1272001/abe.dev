@@ -9,6 +9,10 @@ summary: '文章 frontmatter 欄位、草稿規則、MDX 外掛順序，以及 b
 tags:
   - contentlayer
   - mdx
+watches:
+  - contentlayer.config.ts
+  - utils/contentlayer.ts
+  - components/mdx-components.tsx
 ---
 
 # 內容流程（MDX 與 contentlayer2）
