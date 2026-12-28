@@ -4,80 +4,47 @@ import { useEffect, useRef, useState } from 'react'
 import { copyToClipboard } from '@/utils/copyToClipboard'
 import { Check, Copy } from 'lucide-react'
 
-import { removeDuplicateNewLine } from '@/lib/removeDuplicateNewLine'
 import { cn } from '@/lib/utils'
 
 type Props = React.ComponentPropsWithoutRef<'pre'>
 
-export const CustomPre = ({ children, className, ...props }: Props) => {
+export const CustomPre = (props: Props) => {
   const preRef = useRef<HTMLPreElement>(null)
 
   const [copied, setCopied] = useState(false)
 
   useEffect(() => {
+    if (!copied) return
     const timer = setTimeout(() => setCopied(false), 2000)
 
     return () => clearTimeout(timer)
   }, [copied])
 
   const onClick = async () => {
-    if (preRef.current?.innerText) {
-      await copyToClipboard(removeDuplicateNewLine(preRef.current.innerText))
-      setCopied(true)
-    }
+    // Not innerText, which doubles the line breaks between .code-line blocks
+    const code = preRef.current?.textContent
+    if (!code) return
+    await copyToClipboard(code)
+    setCopied(true)
   }
 
+  const Icon = copied ? Check : Copy
+
   return (
-    <div className="group relative">
-      <pre
-        {...props}
-        ref={preRef}
-        className={cn(className, 'focus:outline-hidden')}
+    <div className="group relative my-7">
+      <pre {...props} ref={preRef} />
+      {/* Shown on hover or focus, and always on touch screens */}
+      <button
+        type="button"
+        aria-label={copied ? 'Copied' : 'Copy to Clipboard'}
+        onClick={onClick}
+        className={cn(
+          'absolute top-2 right-2 rounded-md bg-code p-2 text-gray-400 opacity-0 transition group-hover:opacity-100 hover:text-white focus-visible:opacity-100 pointer-coarse:opacity-100',
+          copied && 'text-green-400 opacity-100 hover:text-green-400'
+        )}
       >
-        <div className="absolute top-0 right-0 m-2 flex items-center space-x-2">
-          <span
-            className={cn('hidden text-xs text-green-400 fade-in', {
-              'group-hover:flex': copied,
-            })}
-          >
-            Copied!
-          </span>
-          <button
-            aria-label="Copy to Clipboard"
-            onClick={onClick}
-            disabled={copied}
-            className={cn(
-              'hidden rounded-md border bg-transparent p-2 transition fade-in group-hover:flex focus:outline-hidden',
-              {
-                'border-green-400': copied,
-                'hover:border-gray-500 focus:ring-4 focus:ring-gray-200/50 dark:border-gray-700 dark:hover:border-gray-400':
-                  !copied,
-              }
-            )}
-          >
-            <div
-              className={cn({
-                'text-gray-500 dark:text-gray-400': !copied,
-                'text-green-400': copied,
-              })}
-            >
-              <Copy
-                className={cn(
-                  { block: !copied, hidden: copied },
-                  'pointer-events-none size-4'
-                )}
-              />
-              <Check
-                className={cn(
-                  { block: copied, hidden: !copied },
-                  'pointer-events-none size-4'
-                )}
-              />
-            </div>
-          </button>
-        </div>
-        {children}
-      </pre>
+        <Icon aria-hidden="true" className="size-4" />
+      </button>
     </div>
   )
 }

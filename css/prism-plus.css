@@ -1,49 +1,56 @@
-/* https://github.com/timlrx/rehype-prism-plus?tab=readme-ov-file#styling */
+/* Code blocks. rehype-prism-plus wraps every line in .code-line, which carries
+   the side padding so a highlighted line reaches both edges. */
 
-pre {
+.prose pre {
+  margin: 0;
+  padding: 1.125rem 0;
   overflow-x: auto;
+  border-radius: 6px;
+  background: var(--code);
+  color: hsl(220, 14%, 78%);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  tab-size: 2;
 }
 
-/**
- * Inspired by gatsby remark prism - https://www.gatsbyjs.com/plugins/gatsby-remark-prismjs/
- * 1. Make the element just wide enough to fit its content.
- * 2. Always fill the visible space in .code-highlight.
- */
-.code-highlight {
-  float: left; /* 1 */
-  min-width: 100%; /* 2 */
+/* As wide as the longest line, and never narrower than the block */
+.prose pre code {
+  display: block;
+  width: max-content;
+  min-width: 100%;
 }
 
 .code-line {
   display: block;
-  padding-left: 16px;
-  padding-right: 16px;
-  margin-left: -16px;
-  margin-right: -16px;
-  border-left: 4px solid rgba(0, 0, 0, 0); /* Set placeholder for highlight accent border color to transparent */
+  padding: 0 1.25rem;
+}
+
+/* The copy button is always visible on touch screens, so leave room to scroll
+   the end of a line out from under it */
+@media (pointer: coarse) {
+  .code-line {
+    padding-right: 3.5rem;
+  }
 }
 
 .code-line.inserted {
-  background-color: rgba(16, 185, 129, 0.2); /* Set inserted line (+) color */
+  background: rgba(16, 185, 129, 0.2);
 }
 
 .code-line.deleted {
-  background-color: rgba(239, 68, 68, 0.2); /* Set deleted line (-) color */
+  background: rgba(239, 68, 68, 0.2);
 }
 
 .highlight-line {
-  margin-left: -16px;
-  margin-right: -16px;
-  background-color: rgba(55, 65, 81, 0.5); /* Set highlight bg color */
-  border-left: 4px solid rgb(59, 130, 246); /* Set highlight accent border color */
+  background: rgba(255, 79, 171, 0.14);
+  box-shadow: inset 3px 0 #ff4fab;
 }
 
 .line-number::before {
   display: inline-block;
-  width: 1rem;
+  width: 1.5rem;
+  margin-right: 1rem;
   text-align: right;
-  margin-right: 16px;
-  margin-left: -8px;
-  color: rgb(156, 163, 175); /* Line number color */
+  color: hsl(220, 10%, 60%);
   content: attr(line);
 }

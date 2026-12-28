@@ -12,6 +12,9 @@ tags:
 watches:
   - app/globals.css
   - tailwind.config.js
+  - css/prism-plus.css
+  - css/prism-one-dark.css
+  - components/mdx/Pre.tsx
 ---
 
 # 設計系統：一條線
@@ -50,6 +53,13 @@ watches:
 - **主題**：判斷深淺色一律用 `resolvedTheme`，不要用 `theme`
 - **動態**：hover 效果只給有滑鼠的裝置，並尊重 `prefers-reduced-motion`
 - **字體**：Roboto 加 Noto Sans TC；中文字體關閉 preload，瀏覽器只抓用到的字
+
+## 程式碼區塊
+
+- 深淺色主題都用同一塊深色底 `var(--code)`，只由 `.prose pre` 上底色，`code` 保持透明
+- 區塊外觀在 `css/prism-plus.css`，語法顏色在 `css/prism-one-dark.css`
+- 左右留白放在每一行（`.code-line`），標示行的粉紅底色才能貼齊兩側
+- 複製按鈕：滑鼠指到或鍵盤聚焦時出現，觸控螢幕一直顯示
 
 ## 相關
 

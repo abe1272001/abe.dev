@@ -39,7 +39,6 @@ watches:
 - `app/tag-data.json`：沒有程式讀取，但每次 build 會重寫，版控裡的內容也已過時
 - 文章欄位 `layout`、`bibliography`、`canonicalUrl` 沒有使用
 - `sass` 有安裝，但專案裡沒有 `.scss` 檔
-- `pnpm format` 會因 `css/prism-one-dark.css` 和 `pnpm-lock.yaml` 格式不符而失敗。lockfile 應加進 `.prettierignore`，不要用 `format:fix` 重排
 
 ## 相依風險
 
