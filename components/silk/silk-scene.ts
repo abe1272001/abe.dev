@@ -15,6 +15,7 @@ const UNIFORMS = [
   'uPx',
   'uDark',
   'uFill',
+  'uPast',
 ] as const
 
 type Uniform = (typeof UNIFORMS)[number]
@@ -32,6 +33,10 @@ const BEATS = [
 const LOOP = BEATS.reduce((sum, [, seconds]) => sum + seconds, 0)
 const CLOTH_STRIPS = 40
 const REST_SPEED = 0.5
+/** How fast the cloth drifts by itself, so it never stands still. */
+const FLOW = 2.4
+/** Seconds the last fold of a round takes to hand over to the first. */
+const HANDOVER = 2.4
 
 const clamp = (value: number, min: number, max: number) =>
   Math.max(min, Math.min(max, value))
@@ -82,12 +87,15 @@ export class SilkScene {
   private stage = -1
 
   private clock = 0
+  private flow = 0
   private run = 0
   private turn = -1
   private pulse = 0.125
+  private goal = 0.125
   private velocity = 0
   private lag = 0.125
   private glow = 0
+  private past = { pulse: 0.125, lag: 0.125, glow: 0, left: 0 }
   private speed = REST_SPEED
   private drag = 0
   private near = 0
@@ -200,24 +208,36 @@ export class SilkScene {
     const held = this.hold >= 0
 
     this.clock += dt
+    this.flow += dt * FLOW
     if (!held && this.clock > 1.2) this.run += dt
     const beat = beatAt(this.run)
     const open = 1 - Math.pow(1 - Math.min(1, this.clock / 2.6), 3)
     const goal = 0.125 + (held ? this.hold : beat.step) * 0.25
 
-    // A new round starts from the left instead of sweeping back
+    // A new round starts from the left instead of sweeping back: the last fold
+    // flattens where it is while the first one rises
+    this.past.left = Math.max(0, this.past.left - dt / HANDOVER)
+    this.past.glow -= this.past.glow * go(4.5)
     if (this.turn !== beat.turn) {
-      this.turn = beat.turn
-      if (!held) {
-        this.pulse = this.lag = goal
-        this.velocity = this.glow = 0
+      if (this.turn >= 0) {
+        const { pulse, lag, glow } = this
+        this.past = { pulse, lag, glow, left: 1 }
       }
+      this.turn = beat.turn
+      this.pulse = this.lag = this.goal = goal
+      this.velocity = this.glow = 0
     }
 
-    // A spring leads; the edges of the cloth follow it late
+    // The goal glides over, a spring leads, and the edges follow it late.
+    // Pointing at a step answers faster than the loop moves by itself.
+    const reach = (held ? 1.6 : 0.36) * dt
+    this.goal += clamp((goal - this.goal) * go(held ? 14 : 5), -reach, reach)
+    const pull = held ? 4.1 : 3.2
     for (let i = 0; i < 4; i++) {
       this.velocity +=
-        (((goal - this.pulse) * 17 - this.velocity * 8.2) * dt) / 4
+        (((this.goal - this.pulse) * pull * pull - this.velocity * 2 * pull) *
+          dt) /
+        4
       this.pulse += (this.velocity * dt) / 4
     }
     this.lag += (this.pulse - this.lag) * go(2.4)
@@ -236,6 +256,7 @@ export class SilkScene {
   private settle() {
     this.pulse = this.lag = 0.125 + (this.hold >= 0 ? this.hold : 1) * 0.25
     this.glow = 1
+    this.past.left = this.past.glow = 0
     return 1
   }
 
@@ -263,11 +284,20 @@ export class SilkScene {
     gl.viewport(0, 0, w, h)
     gl.clear(gl.COLOR_BUFFER_BIT)
     gl.uniform2f(this.at.get('uSize') ?? null, w, h)
-    set('uTime', this.clock)
+    set('uTime', this.flow)
     set('uOpen', open)
     set('uPulse', this.pulse)
     set('uLag', this.lag)
     set('uGlow', this.glow)
+    const { past } = this
+    const share = past.left * past.left * (3 - 2 * past.left)
+    gl.uniform4f(
+      this.at.get('uPast') ?? null,
+      past.pulse,
+      past.lag,
+      share,
+      past.glow
+    )
     set('uDrag', this.drag)
     set('uNear', this.near)
     set('uMx', this.mx)
