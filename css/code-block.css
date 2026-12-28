@@ -1,0 +1,40 @@
+/* Code blocks. Shiki sets the colours inline at build time, see
+   contentlayer.config.ts. It wraps every line in .line, which carries the side
+   padding so a highlighted line reaches both edges. */
+
+.prose pre {
+  margin: 0;
+  padding: 1.125rem 0;
+  overflow-x: auto;
+  border-radius: 6px;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  tab-size: 2;
+}
+
+/* As wide as the longest line, and never narrower than the block */
+.prose pre code {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+}
+
+.prose pre .line {
+  /* Not block: the line breaks between lines would then show up as blank lines */
+  display: inline-block;
+  min-width: 100%;
+  padding: 0 1.25rem;
+}
+
+/* The copy button is always visible on touch screens, so leave room to scroll
+   the end of a line out from under it */
+@media (pointer: coarse) {
+  .prose pre .line {
+    padding-right: 3.5rem;
+  }
+}
+
+.highlight-line {
+  background: rgba(255, 79, 171, 0.14);
+  box-shadow: inset 3px 0 #ff4fab;
+}

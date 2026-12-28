@@ -13,6 +13,7 @@ watches:
   - app/globals.css
   - .gitignore
   - components/theme-switcher.tsx
+  - components/mdx/Pre.tsx
 ---
 
 # 踩過的坑
@@ -30,6 +31,11 @@ watches:
 
 - 原因：預設邊框色改成 `currentcolor`，`space-*` 與 `divide-*` 的行為也變了，按鈕不再有手指游標
 - 現況：`app/globals.css` 的 `@layer base` 有相容樣式，不要當成多餘的刪掉
+
+**複製程式碼時每行之間多一個空行**
+
+- 原因：每一行如果是區塊元素，本身又帶換行，`innerText` 會算兩次
+- 避免：用 `textContent` 取程式碼，見 `components/mdx/Pre.tsx`
 
 ## 主題
 

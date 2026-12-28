@@ -1,6 +1,5 @@
 import './globals.css'
-import '@/css/prism-plus.css'
-import '@/css/prism-one-dark.css'
+import '@/css/code-block.css'
 
 import type { Metadata } from 'next'
 import { Noto_Sans_TC, Roboto, Roboto_Mono } from 'next/font/google'

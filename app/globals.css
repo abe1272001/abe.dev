@@ -31,6 +31,7 @@
   --color-line: var(--line);
   --color-accent: var(--accent);
   --color-accent-text: var(--accent-text);
+  --color-code: var(--code);
   --leading-display: 0.98;
   --leading-title: 1.18;
 }
@@ -135,11 +136,15 @@
 /* rehype-code-titles */
 
 .rehype-code-title {
-  @apply rounded-t-lg bg-[#2a2a2d] px-5 py-3 font-mono text-sm font-bold text-gray-200;
+  @apply mt-7 rounded-t-md bg-[#2a2a2d] px-5 py-3 font-mono text-sm font-bold text-gray-200;
 }
 
-.rehype-code-title + div > pre[class*='language-'] {
-  @apply mt-0! rounded-t-none!;
+.rehype-code-title + div {
+  @apply mt-0;
+}
+
+.prose .rehype-code-title + div > pre {
+  @apply rounded-t-none;
 }
 
 /* rehype-autolink-headings */
@@ -192,11 +197,6 @@
 
 .prose > :first-child > img {
   margin-top: 0;
-}
-
-.prose pre[class*='language-'] {
-  background: var(--code);
-  border-radius: 6px;
 }
 
 /* Home page: the plain line shown when WebGL is not available */

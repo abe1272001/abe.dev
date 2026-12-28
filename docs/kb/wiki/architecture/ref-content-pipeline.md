@@ -44,12 +44,14 @@ watches:
 ## MDX 寫法
 
 - 程式碼區塊標題：` ```js:nuxt.config.ts `（`rehype-code-titles`）
+- 標示特定行：` ```js:nuxt.config.ts {2,5-7} `。`{` 前面一定要有空格，否則不會標示，也不會報錯
+- 語法標示用 Shiki，在 build 時產生；不認得的語言會顯示成純文字
 - 內文的 `#` 會被轉成 h2，因為頁面標題已經是唯一的 h1；外觀大小由 `.mdx-h1` 保留
 - `<Hidden>` 包住的內容不顯示；`<Image>` 對應 `next/image`
 - 支援 GFM、數學式（KaTeX）與 GitHub 風格的提示框
 - Mermaid **目前沒有啟用**：`rehypeMermaid` 在 `contentlayer.config.ts` 被註解掉
 
-外掛順序有意義：`rehypeCodeTitles` 要在 `rehypePrismPlus` 前面。
+外掛順序有意義：`rehypeCodeTitles` 要在 `rehypeShiki` 前面。
 
 ## Build 時寫出的檔案
 
