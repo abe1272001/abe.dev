@@ -65,7 +65,7 @@
 
   <!-- SSE Stream arrow (Bridge -> Frontend) -->
   <line x1="422" y1="146" x2="204" y2="146" stroke="#ff4fab" stroke-width="2" marker-end="url(#arrow-pink-left)"/>
-  <text x="312" y="165" text-anchor="middle" fill="#ff6fba" font-size="9.5" style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace">← Messages, Tool Calls, State, HITL</text>
+  <text x="312" y="165" text-anchor="middle" fill="#ff6fba" font-size="8.8" style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace">← Messages, Tool Calls, State, Interrupt</text>
 
   <!-- Bridge -> Runtime -->
   <line x1="582" y1="130" x2="622" y2="130" stroke="#7d8491" stroke-width="1.4" marker-end="url(#arrow-muted)"/>

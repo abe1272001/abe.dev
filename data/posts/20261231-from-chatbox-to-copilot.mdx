@@ -46,7 +46,7 @@ AG-UI 1.0 定義了 8 大事件家族、共 31 種標準事件（包含 Reasonin
 - **Tool Calls**：從 `START`、`ARGS`、`END`（參數傳完）到 `RESULT`（執行結果），讓前端在工具剛啟動時就能顯示進度。
 - **State**：常見做法是先推全量 `SNAPSHOT` 再推增量 `DELTA`（實際順序視後端實作而定），讓前端直接綁定共享狀態。
 
-這裡有兩個傳統前端容易誤會的細節。第一，**Human-in-the-Loop（HITL）並不是在同一條 SSE 連線上「中途暫停」**——SSE 本身是單向的，AG-UI 也沒有 run 進行中的回傳通道。真實流程其實是兩次 POST：第一次 POST 執行到需要確認的工具或 Agent interrupt 時，這次 Run 會先結束（`RUN_FINISHED`）；等使用者在畫面上點下確認，前端才發起第二次 POST 把結果或 `resume` 送回後端開新 Run。第二，AG-UI 的 SSE 綁定**不支援斷線續傳**，而且 HTTP 回 200 後仍可能在串流中途收到 `RUN_ERROR`，重整還原與防重送都要靠 thread 儲存另行處理。
+這裡有兩個傳統前端容易誤會的細節。第一，**Human-in-the-Loop（HITL，讓使用者在關鍵步驟介入確認或調整的機制）並不是在同一條 SSE 連線上「中途暫停」**——SSE 本身是單向的，AG-UI 也沒有 run 進行中的回傳通道。真實流程其實是兩次 POST：第一次 POST 執行到需要確認的工具或 Agent interrupt 時，這次 Run 會先結束（`RUN_FINISHED`）；等使用者在畫面上點下確認，前端才發起第二次 POST 把結果或 `resume` 送回後端開新 Run。第二，AG-UI 的 SSE 綁定**不支援斷線續傳**，而且 HTTP 回 200 後仍可能在串流中途收到 `RUN_ERROR`，重整還原與防重送都要靠 thread 儲存另行處理。
 
 ## React 裡怎麼接？順便看兩個前端真痛點
 
