@@ -1,7 +1,5 @@
 {
   "root": "docs/kb",
-  "writePolicy": "project-only",
-  "allowPersonalRead": true,
   "synonyms": {
     "文章": ["mdx", "contentlayer"],
     "留言": ["giscus"],

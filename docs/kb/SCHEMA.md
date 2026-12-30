@@ -1,6 +1,6 @@
 # abe.dev Knowledge Base Schema
 
-- **Write scope**: Project-only (`.kb.json` locks writes inside this repo).
+- **Scope**: Project KB lives in `docs/kb/`. `kb_capture` asks whether to save to `project` or `personal`; add `"isolate": true` to `.kb.json` if this repo should block personal KB access.
 - **Wiki pages**: Live in `wiki/<domain>/<slug>.md` with YAML frontmatter (`title`, `domain`, `type`, `created`, `updated`, `sources`, `summary`, `tags`).
 - **Type prefixes**: `ref-` (`reference`), `overview-` (`overview`), `compare-` (`compare`).
 - **Session captures**: Land in `raw/_inbox/sessions/YYYY-MM-DD-<topic>.md` (`stub` → `ready` → ingest into `wiki/`).
