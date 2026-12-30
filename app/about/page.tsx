@@ -15,10 +15,12 @@ const Page = () => {
   const author = allAuthors.find((p) => p.slug === 'default') as Author
 
   return (
-    <AuthorLayout>
+    <>
       <PersonJsonLd />
-      <MDXRenderer code={author.body.code} />
-    </AuthorLayout>
+      <AuthorLayout author={author}>
+        <MDXRenderer code={author.body.code} />
+      </AuthorLayout>
+    </>
   )
 }
 
