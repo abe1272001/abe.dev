@@ -1,0 +1,76 @@
+<svg viewBox="0 0 960 344" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="四種常見 Generative UI 實作模式：Controlled 受控元件、Declarative 宣告式規格、MCP Apps 嵌入隔離網頁、Open-ended LLM 即時生成" style="font-family: 'Noto Sans TC', 'Roboto', system-ui, -apple-system, sans-serif;">
+  <defs>
+    <linearGradient id="spectrum-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff4fab"/>
+      <stop offset="55%" stop-color="#a3a8b3"/>
+      <stop offset="100%" stop-color="#fafafa"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Canvas matching site code surface (#1c1c1e) -->
+  <rect x="0" y="0" width="960" height="344" rx="10" fill="#1c1c1e"/>
+
+  <!-- Card 1: Controlled (Recommended) -->
+  <rect x="24" y="28" width="216" height="204" rx="10" fill="#281d25" stroke="#ff4fab80" stroke-width="1.5"/>
+  <text x="40" y="56" fill="#fafafa" font-size="15" font-weight="700">Controlled</text>
+  <rect x="166" y="41" width="60" height="19" rx="9.5" fill="#ff4fab26" stroke="#ff4fab80"/>
+  <text x="196" y="54" text-anchor="middle" fill="#ff6fba" font-size="9.5" font-weight="600">上線首選</text>
+  <text x="40" y="76" fill="#ff6fba" font-size="11">自家預建 UI 元件</text>
+  <text x="40" y="104" fill="#e2e5eb" font-size="11.5">› Agent 選元件填資料</text>
+  <text x="40" y="124" fill="#e2e5eb" font-size="11.5">› 可測試、樣式一致</text>
+  <line x1="40" y1="144" x2="224" y2="144" stroke="#3a3b3f" stroke-width="1"/>
+  <text x="40" y="166" fill="#ff6fba" font-size="11" font-weight="700">優點</text>
+  <text x="72" y="166" fill="#e2e5eb" font-size="11">最穩定，風險最低</text>
+  <text x="40" y="186" fill="#a3a8b3" font-size="11" font-weight="700">代價</text>
+  <text x="72" y="186" fill="#a3a8b3" font-size="11">元件須事前開發</text>
+  <text x="40" y="214" fill="#ff6fba" font-size="9" style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace">useFrontendTool · useRenderTool</text>
+
+  <!-- Card 2: Declarative -->
+  <rect x="256" y="28" width="216" height="204" rx="10" fill="#242428" stroke="#3a3b3f" stroke-width="1.5"/>
+  <text x="272" y="56" fill="#fafafa" font-size="15" font-weight="700">Declarative</text>
+  <text x="272" y="76" fill="#a3a8b3" font-size="11">受限 JSON 規格組合畫面</text>
+  <text x="272" y="104" fill="#c7cbd4" font-size="11.5">› 依元件目錄原生渲染</text>
+  <text x="272" y="124" fill="#c7cbd4" font-size="11.5">› 跨平台維持設計規範</text>
+  <line x1="272" y1="144" x2="456" y2="144" stroke="#3a3b3f" stroke-width="1"/>
+  <text x="272" y="166" fill="#fafafa" font-size="11" font-weight="700">優點</text>
+  <text x="304" y="166" fill="#c7cbd4" font-size="11">彈性與安全折衷</text>
+  <text x="272" y="186" fill="#a3a8b3" font-size="11" font-weight="700">代價</text>
+  <text x="304" y="186" fill="#a3a8b3" font-size="11">需維護元件目錄</text>
+  <text x="272" y="214" fill="#7d8491" font-size="9" style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace">A2UI 1.0 · json-render</text>
+
+  <!-- Card 3: MCP Apps -->
+  <rect x="488" y="28" width="216" height="204" rx="10" fill="#242428" stroke="#3a3b3f" stroke-width="1.5"/>
+  <text x="504" y="56" fill="#fafafa" font-size="15" font-weight="700">MCP Apps</text>
+  <text x="504" y="76" fill="#a3a8b3" font-size="11">嵌入隔離網頁 · 可組合</text>
+  <text x="504" y="104" fill="#c7cbd4" font-size="11.5">› Server 打包完整介面</text>
+  <text x="504" y="124" fill="#c7cbd4" font-size="11.5">› 亦可包進 A2UI 格式</text>
+  <line x1="504" y1="144" x2="688" y2="144" stroke="#3a3b3f" stroke-width="1"/>
+  <text x="504" y="166" fill="#fafafa" font-size="11" font-weight="700">優點</text>
+  <text x="536" y="166" fill="#c7cbd4" font-size="11">寫一次跨平台共用</text>
+  <text x="504" y="186" fill="#a3a8b3" font-size="11" font-weight="700">代價</text>
+  <text x="536" y="186" fill="#a3a8b3" font-size="11">視覺較難與主頁統一</text>
+  <text x="504" y="214" fill="#7d8491" font-size="9" style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace">SEP-1865 (ui://)</text>
+
+  <!-- Card 4: Open-ended -->
+  <rect x="720" y="28" width="216" height="204" rx="10" fill="#242428" stroke="#3a3b3f" stroke-width="1.5"/>
+  <text x="736" y="56" fill="#fafafa" font-size="15" font-weight="700">Open-ended</text>
+  <text x="736" y="76" fill="#a3a8b3" font-size="11">LLM 即時生成網頁</text>
+  <text x="736" y="104" fill="#c7cbd4" font-size="11.5">› 當場產出 HTML/CSS/JS</text>
+  <text x="736" y="124" fill="#c7cbd4" font-size="11.5">› 需嚴格 sandbox 隔離</text>
+  <line x1="736" y1="144" x2="920" y2="144" stroke="#3a3b3f" stroke-width="1"/>
+  <text x="736" y="166" fill="#fafafa" font-size="11" font-weight="700">優點</text>
+  <text x="768" y="166" fill="#c7cbd4" font-size="11">自由度最高、適合原型</text>
+  <text x="736" y="186" fill="#a3a8b3" font-size="11" font-weight="700">代價</text>
+  <text x="768" y="186" fill="#a3a8b3" font-size="11">不可預測，少直接上線</text>
+  <text x="736" y="214" fill="#7d8491" font-size="9" style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace">Artifacts · Custom HTML</text>
+
+  <!-- Spectrum bar -->
+  <text x="24" y="270" fill="#ff6fba" font-size="11.5" font-weight="700">穩定 · 可控</text>
+  <rect x="108" y="264" width="744" height="3" rx="1.5" fill="url(#spectrum-grad)"/>
+  <circle cx="108" cy="265.5" r="4.5" fill="#ff4fab"/>
+  <circle cx="852" cy="265.5" r="4.5" fill="#fafafa"/>
+  <text x="936" y="270" text-anchor="end" fill="#fafafa" font-size="11.5" font-weight="700">彈性 · 自由</text>
+
+  <!-- Bottom note -->
+  <text x="480" y="314" text-anchor="middle" fill="#a3a8b3" font-size="11.5">Controlled、Declarative、Open-ended 是生成自由度；MCP Apps 則是嵌入與隔離方式，兩者可搭配使用</text>
+</svg>

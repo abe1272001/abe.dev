@@ -1,0 +1,43 @@
+<svg viewBox="0 0 960 284" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Agent 協定三本柱：MCP 處理工具與資料連線（MCP Apps 延伸至 UI）、A2A 處理多 Agent 協作、AG-UI 直接對接前端介面" style="font-family: 'Noto Sans TC', 'Roboto', system-ui, -apple-system, sans-serif;">
+  <!-- Canvas matching site code surface (#1c1c1e) -->
+  <rect x="0" y="0" width="960" height="284" rx="10" fill="#1c1c1e"/>
+
+  <!-- Top role markers -->
+  <line x1="28" y1="36" x2="624" y2="36" stroke="#3a3b3f" stroke-width="1"/>
+  <rect x="242" y="24" width="168" height="22" rx="4" fill="#1c1c1e"/>
+  <text x="326" y="39" text-anchor="middle" fill="#a3a8b3" font-size="11">工具連線與多 Agent 協作</text>
+
+  <line x1="644" y1="36" x2="932" y2="36" stroke="#ff4fab" stroke-width="1.5"/>
+  <rect x="708" y="24" width="160" height="22" rx="4" fill="#1c1c1e"/>
+  <text x="788" y="39" text-anchor="middle" fill="#ff6fba" font-size="11" font-weight="600">直接對接前端介面</text>
+
+  <!-- Card 1: MCP -->
+  <rect x="28" y="54" width="288" height="168" rx="10" fill="#242428" stroke="#3a3b3f" stroke-width="1.5"/>
+  <rect x="28" y="54" width="4" height="168" rx="2" fill="#5b6270"/>
+  <text x="52" y="86" fill="#a3a8b3" font-size="12.5" font-weight="700" style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace">MCP</text>
+  <text x="52" y="116" fill="#fafafa" font-size="20" font-weight="700">Agent ↔ Tool</text>
+  <text x="52" y="146" fill="#c7cbd4" font-size="12.5">連接外部工具、檔案與資料庫</text>
+  <text x="52" y="167" fill="#a3a8b3" font-size="11.5">（MCP Apps 擴充可進一步嵌入 UI）</text>
+  <text x="52" y="202" fill="#7d8491" font-size="10" style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace">Model Context Protocol</text>
+
+  <!-- Card 2: A2A -->
+  <rect x="336" y="54" width="288" height="168" rx="10" fill="#242428" stroke="#3a3b3f" stroke-width="1.5"/>
+  <rect x="336" y="54" width="4" height="168" rx="2" fill="#5b6270"/>
+  <text x="360" y="86" fill="#a3a8b3" font-size="12.5" font-weight="700" style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace">A2A</text>
+  <text x="360" y="116" fill="#fafafa" font-size="20" font-weight="700">Agent ↔ Agent</text>
+  <text x="360" y="146" fill="#c7cbd4" font-size="12.5">多 Agent 之間的任務派發</text>
+  <text x="360" y="167" fill="#a3a8b3" font-size="12">處理跨服務協作與子任務委派</text>
+  <text x="360" y="202" fill="#7d8491" font-size="10" style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace">Agent-to-Agent Protocol</text>
+
+  <!-- Card 3: AG-UI (Highlighted) -->
+  <rect x="644" y="54" width="288" height="168" rx="10" fill="#281d25" stroke="#ff4fab80" stroke-width="1.5"/>
+  <rect x="644" y="54" width="4" height="168" rx="2" fill="#ff4fab"/>
+  <text x="668" y="86" fill="#ff6fba" font-size="12.5" font-weight="700" style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace">AG-UI 1.0</text>
+  <text x="668" y="116" fill="#fafafa" font-size="20" font-weight="700">Agent ↔ User</text>
+  <text x="668" y="146" fill="#fafafa" font-size="12.5">透過事件流即時驅動前端 UI</text>
+  <text x="668" y="167" fill="#e2e5eb" font-size="12">Messages · Tool Calls · Shared State</text>
+  <text x="668" y="202" fill="#ff6fba" font-size="10" style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace">Agent-User Interaction</text>
+
+  <!-- Bottom note -->
+  <text x="480" y="256" text-anchor="middle" fill="#a3a8b3" font-size="11.5">三個協定定義的是不同的溝通角色，而不是強制綁定的前後端部署位置</text>
+</svg>
