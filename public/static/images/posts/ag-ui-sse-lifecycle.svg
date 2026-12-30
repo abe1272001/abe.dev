@@ -1,0 +1,84 @@
+<svg viewBox="0 0 960 312" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AG-UI 1.0 SSE 事件生命週期：從 RUN_STARTED 開始，在同一條有序事件流中交錯傳送 Messages、Tool Calls 與 State，最後以 RUN_FINISHED 或 RUN_ERROR 結束；人工確認會在 Run 結束後由下一次 POST 接續" style="font-family: 'Noto Sans TC', 'Roboto', system-ui, -apple-system, sans-serif;">
+  <defs>
+    <marker id="sse-arrow" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="6" markerHeight="5" orient="auto">
+      <path d="M1,1 L8,4 L1,7" fill="none" stroke="#7d8491" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="sse-arrow-pink" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="6" markerHeight="5" orient="auto">
+      <path d="M1,1 L8,4 L1,7" fill="none" stroke="#ff4fab" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas matching site code surface (#1c1c1e) -->
+  <rect x="0" y="0" width="960" height="312" rx="10" fill="#1c1c1e"/>
+
+  <!-- Header row -->
+  <text x="28" y="34" fill="#a3a8b3" font-size="11.5">單一有序 SSE 事件流中最常碰到的三類事件</text>
+  <rect x="752" y="18" width="180" height="22" rx="11" fill="#242428" stroke="#3a3b3f"/>
+  <text x="842" y="33" text-anchor="middle" fill="#a3a8b3" font-size="10" style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace">AG-UI 1.0：8 大家族 · 31 種</text>
+
+  <!-- RUN_STARTED -->
+  <rect x="28" y="118" width="122" height="48" rx="10" fill="#ff4fab1a" stroke="#ff4fab80" stroke-width="1.5"/>
+  <text x="89" y="146" text-anchor="middle" fill="#ff6fba" font-size="11" font-weight="700" style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace">RUN_STARTED</text>
+
+  <!-- RUN_FINISHED / RUN_ERROR -->
+  <rect x="782" y="110" width="150" height="64" rx="10" fill="#242428" stroke="#fafafa66" stroke-width="1.5"/>
+  <text x="857" y="136" text-anchor="middle" fill="#fafafa" font-size="11" font-weight="700" style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace">RUN_FINISHED</text>
+  <text x="857" y="156" text-anchor="middle" fill="#a3a8b3" font-size="8.5" style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace">success / interrupt / ERROR</text>
+
+  <!-- Branching lines: Left -->
+  <path d="M150,142 L168,142 M168,82 L168,202" fill="none" stroke="#5b6270" stroke-width="1.4"/>
+  <line x1="168" y1="82" x2="184" y2="82" stroke="#5b6270" stroke-width="1.4" marker-end="url(#sse-arrow)"/>
+  <line x1="168" y1="142" x2="184" y2="142" stroke="#ff4fab" stroke-width="1.5" marker-end="url(#sse-arrow-pink)"/>
+  <line x1="168" y1="202" x2="184" y2="202" stroke="#5b6270" stroke-width="1.4" marker-end="url(#sse-arrow)"/>
+
+  <!-- Branching lines: Right -->
+  <path d="M748,82 L764,82 M748,142 L764,142 M748,202 L764,202 M764,82 L764,202" fill="none" stroke="#5b6270" stroke-width="1.4"/>
+  <line x1="764" y1="142" x2="778" y2="142" stroke="#5b6270" stroke-width="1.4" marker-end="url(#sse-arrow)"/>
+
+  <!-- Lane 1: Messages -->
+  <rect x="188" y="58" width="560" height="48" rx="8" fill="#242428" stroke="#3a3b3f" stroke-width="1.2"/>
+  <text x="206" y="86" fill="#fafafa" font-size="13" font-weight="700">Messages</text>
+  <rect x="298" y="71" width="50" height="22" rx="4" fill="#1c1c1e" stroke="#3a3b3f"/>
+  <text x="323" y="85.5" text-anchor="middle" fill="#c7cbd4" font-size="9.5" style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace">START</text>
+  <text x="358" y="86" text-anchor="middle" fill="#5b6270" font-size="11">→</text>
+  <rect x="368" y="71" width="88" height="22" rx="4" fill="#1c1c1e" stroke="#3a3b3f"/>
+  <text x="412" y="85.5" text-anchor="middle" fill="#c7cbd4" font-size="9.5" style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace">CONTENT ×N</text>
+  <text x="466" y="86" text-anchor="middle" fill="#5b6270" font-size="11">→</text>
+  <rect x="476" y="71" width="42" height="22" rx="4" fill="#1c1c1e" stroke="#3a3b3f"/>
+  <text x="497" y="85.5" text-anchor="middle" fill="#c7cbd4" font-size="9.5" style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace">END</text>
+  <text x="732" y="86" text-anchor="end" fill="#a3a8b3" font-size="11">逐字串流輸出</text>
+
+  <!-- Lane 2: Tool Calls (Highlighted) -->
+  <rect x="188" y="118" width="560" height="48" rx="8" fill="#281d25" stroke="#ff4fab66" stroke-width="1.2"/>
+  <text x="206" y="146" fill="#ff6fba" font-size="13" font-weight="700">Tool Calls</text>
+  <rect x="298" y="131" width="50" height="22" rx="4" fill="#1c1c1e" stroke="#ff4fab55"/>
+  <text x="323" y="145.5" text-anchor="middle" fill="#e2e5eb" font-size="9.5" style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace">START</text>
+  <text x="358" y="146" text-anchor="middle" fill="#ff4fab" font-size="11">→</text>
+  <rect x="368" y="131" width="46" height="22" rx="4" fill="#1c1c1e" stroke="#ff4fab55"/>
+  <text x="391" y="145.5" text-anchor="middle" fill="#e2e5eb" font-size="9.5" style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace">ARGS</text>
+  <text x="424" y="146" text-anchor="middle" fill="#ff4fab" font-size="11">→</text>
+  <rect x="434" y="131" width="40" height="22" rx="4" fill="#1c1c1e" stroke="#ff4fab55"/>
+  <text x="454" y="145.5" text-anchor="middle" fill="#e2e5eb" font-size="9.5" style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace">END</text>
+  <text x="484" y="146" text-anchor="middle" fill="#ff4fab" font-size="11">→</text>
+  <rect x="494" y="131" width="58" height="22" rx="4" fill="#ff4fab22" stroke="#ff4fab80"/>
+  <text x="523" y="145.5" text-anchor="middle" fill="#ff6fba" font-size="9.5" font-weight="600" style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace">RESULT</text>
+  <text x="732" y="146" text-anchor="end" fill="#e2e5eb" font-size="11">工具呼叫與結果</text>
+
+  <!-- Lane 3: State -->
+  <rect x="188" y="178" width="560" height="48" rx="8" fill="#242428" stroke="#3a3b3f" stroke-width="1.2"/>
+  <text x="206" y="206" fill="#fafafa" font-size="13" font-weight="700">State</text>
+  <rect x="298" y="191" width="76" height="22" rx="4" fill="#1c1c1e" stroke="#3a3b3f"/>
+  <text x="336" y="205.5" text-anchor="middle" fill="#c7cbd4" font-size="9.5" style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace">SNAPSHOT</text>
+  <text x="384" y="206" text-anchor="middle" fill="#5b6270" font-size="11">/</text>
+  <rect x="394" y="191" width="76" height="22" rx="4" fill="#1c1c1e" stroke="#3a3b3f"/>
+  <text x="432" y="205.5" text-anchor="middle" fill="#c7cbd4" font-size="9.5" style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace">DELTA ×N</text>
+  <text x="732" y="206" text-anchor="end" fill="#a3a8b3" font-size="11">前後端狀態同步</text>
+
+  <!-- Bottom single-line bar -->
+  <line x1="28" y1="248" x2="932" y2="248" stroke="#3a3b3f" stroke-width="1"/>
+  <line x1="188" y1="248" x2="748" y2="248" stroke="#ff4fab" stroke-width="2"/>
+
+  <!-- Bottom note -->
+  <text x="480" y="276" text-anchor="middle" fill="#e2e5eb" font-size="11.5">需要人工確認時，這次 Run 會先結束，等使用者回覆後再由新的 POST 開啟下一次 Run</text>
+  <text x="480" y="296" text-anchor="middle" fill="#a3a8b3" font-size="10.5">AG-UI 1.0 另包含 Reasoning、Activity、Subagents 等事件家族；SSE 綁定本身不支援斷線續傳</text>
+</svg>

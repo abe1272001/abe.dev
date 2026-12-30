@@ -1,0 +1,155 @@
+---
+title: '從 Chatbox 到 Copilot：前端工程師怎麼看 AG-UI 與 Generative UI'
+date: '2026-12-31'
+tags: ['ai-agent', 'frontend', 'ag-ui']
+draft: false
+summary: '整理我研究 AG-UI 1.0 與 Generative UI 的筆記：從 CRUD API 切換到事件流與雙 POST 確認流程、Shared State 衝突與安全邊界、四種實作模式選型，以及什麼時候其實不該加 Agent。'
+---
+
+今年 3 月，我做了一份 [從 Chatbox 到 Copilot](https://github.com/abe1272001/agent-frontend-slides) 的簡報，原本用來跟團隊 brainstorm，聊聊怎麼把 AI Agent 接進既有的前端產品。我們後來還沒直接動手做 POC，所以這篇算是一份**研究整理筆記**——隔了大半年回頭看，AG-UI、A2UI 跟 CopilotKit 的生態又推進了一輪，就順手把簡報內容對照年底最新規格更新一遍。
+
+這篇寫給平常習慣跟 REST API 打交道的前端工程師。如果你還沒實際接過 Agent 前端，希望這篇能幫你先建立一套清楚的心智模型。
+
+多數產品導入 AI 的第一步，都是在頁面角落加一個 Chatbox。但只要情境稍微複雜一點，純文字對話框的限制就很快出現：填寫多欄位表單得自己複製貼上、查複雜條件的資料只能看文字摘要而不是互動圖表，想讓 Agent 直接幫忙完成一連串頁面操作，它也碰不到畫面。如果想讓 Agent 真的動手執行任務並即時更新 UI，團隊往往得自己手刻 WebSocket 或 polling 橋接層，一旦後端換了 Agent 框架，前端幾乎要跟著重寫。
+
+這篇文章裡講的「Copilot」或「Agent UI」，指的是跳出純文字對話框的做法：Agent 能讀懂畫面上目前的狀態、觸發前端動作、直接更新 UI 元件，並在執行重要步驟前把確認權交回使用者。
+
+## MCP、A2A、AG-UI，分別解決哪一段溝通？
+
+這兩年 Agent 相關的開放協定很多，放到同一張圖上看角色分工會清楚很多：
+
+![Agent 協定三本柱：MCP、A2A、AG-UI 分工](/static/images/posts/ag-ui-protocol-triangle.svg)
+
+三個協定切分的是**通訊角色**，而不是強制綁定部署位置。核心 MCP 處理 Agent 跟外部工具、資料源的連線（它的擴充標準 MCP Apps 也進一步延伸到介面嵌入）；A2A 處理多個 Agent 之間的任務派發與協作；AG-UI（Agent-User Interaction Protocol）則專注在 Agent 跟前端介面之間的事件交換。
+
+很多人會把 AG-UI 跟 CopilotKit 混在一起講，兩者的關係可以粗略想成 HTTP 跟 Axios——AG-UI 是開放協定，CopilotKit 是實作它的框架與 SDK（只是 CopilotKit 比 Axios 管得多，還包了 UI 元件、runtime 與狀態管理）。AG-UI 1.0 用統一的 JSON Schema 產生 TypeScript（`@ag-ui/core`、`@ag-ui/client`）、Python（`ag_ui`）與 .NET SDK，已被 LangGraph、CrewAI、PydanticAI、Mastra、ADK 等框架支援。對前端來說，只要工具名稱、狀態結構與事件契約保持一致，後端換框架時前端不用整套重來。
+
+![AG-UI 前後端架構全景圖](/static/images/posts/ag-ui-architecture.svg)
+
+## 為什麼典型 CRUD API 的心智模型套不進 Agent
+
+習慣寫傳統前端的人，一開始接 Agent 最容易卡在「把 Agent 當成一支慢一點的 CRUD API」。兩者在互動假設上的差異很直接：
+
+| 維度         | 典型 CRUD API                | 事件驅動的 Agent 互動（AG-UI）                                              |
+| ------------ | ---------------------------- | --------------------------------------------------------------------------- |
+| 通訊模式     | Request → Response，一來一回 | HTTP + SSE 事件流（1.0 亦定義 HTTP + Protobuf；WebSocket 屬自訂 transport） |
+| 回傳內容     | 單次結構化資料               | 有序事件流（訊息、工具呼叫、狀態更新等）                                    |
+| 狀態更新     | 前端拿到結果後自行更新       | Shared State，前後端同步狀態                                                |
+| UI 渲染時機  | 等請求結束後一次渲染         | 依事件流即時更新對應元件                                                    |
+| 人工確認方式 | 使用者主動填寫並送出表單     | Run 先結束或中斷，使用者確認後再發起下一次 POST                             |
+
+AG-UI 1.0 定義了 8 大事件家族、共 31 種標準事件（包含 Reasoning、Activity、Subagents、token 用量與多模態工具結果等）。一次 Run 從 `RUN_STARTED` 開始，以 `RUN_FINISHED` 或 `RUN_ERROR` 結束，在同一條有序 SSE 連線中，前端最常碰到三類交錯出現的事件：
+
+![AG-UI SSE 事件生命週期](/static/images/posts/ag-ui-sse-lifecycle.svg)
+
+- **Messages**：逐字輸出文字內容。
+- **Tool Calls**：從 `START`、`ARGS`、`END`（參數傳完）到 `RESULT`（執行結果），讓前端在工具剛啟動時就能顯示進度。
+- **State**：常見做法是先推全量 `SNAPSHOT` 再推增量 `DELTA`（實際順序視後端實作而定），讓前端直接綁定共享狀態。
+
+這裡有兩個傳統前端容易誤會的細節。第一，**Human-in-the-Loop（HITL）並不是在同一條 SSE 連線上「中途暫停」**——SSE 本身是單向的，AG-UI 也沒有 run 進行中的回傳通道。真實流程其實是兩次 POST：第一次 POST 執行到需要確認的工具或 Agent interrupt 時，這次 Run 會先結束（`RUN_FINISHED`）；等使用者在畫面上點下確認，前端才發起第二次 POST 把結果或 `resume` 送回後端開新 Run。第二，AG-UI 的 SSE 綁定**不支援斷線續傳**，而且 HTTP 回 200 後仍可能在串流中途收到 `RUN_ERROR`，重整還原與防重送都要靠 thread 儲存另行處理。
+
+## React 裡怎麼接？順便看兩個前端真痛點
+
+放到 React 元件裡，透過 CopilotKit 的 `/v2` hooks，前端不用自己解析 SSE 字串，可以直接用 Zod 定義給 Agent 呼叫的動作與人工確認介面：
+
+```tsx:agent-hooks.tsx
+import {
+  ToolCallStatus,
+  useFrontendTool,
+  useHumanInTheLoop,
+} from '@copilotkit/react-core/v2'
+import { z } from 'zod'
+
+// 放在 React function component 內使用
+useFrontendTool({
+  name: 'setDateRangeFilter',
+  description: '更新目前頁面的日期篩選條件',
+  parameters: z.object({
+    startDate: z.string(),
+    endDate: z.string(),
+  }),
+  handler: async (rawArgs) => {
+    // v2 僅做 JSON parse，執行期驗證建議在 handler 內自行 safeParse
+    const { startDate, endDate } = z
+      .object({ startDate: z.string(), endDate: z.string() })
+      .parse(rawArgs)
+    updateFilter({ startDate, endDate })
+    return `已切換篩選區間為 ${startDate} 至 ${endDate}`
+  },
+})
+
+useHumanInTheLoop({
+  name: 'confirmPublish',
+  description: '發佈變更前請使用者確認',
+  parameters: z.object({
+    targetName: z.string(),
+  }),
+  render: ({ args, status, respond }) => {
+    if (status === ToolCallStatus.InProgress) {
+      return <div>準備確認內容中…</div>
+    }
+    if (status === ToolCallStatus.Executing && respond) {
+      return (
+        <ConfirmCard
+          title={`確定要發佈 ${args.targetName} 嗎？`}
+          onApprove={() => respond({ approved: true })}
+          onReject={() => respond({ approved: false })}
+        />
+      )
+    }
+    return <div>已送出確認結果</div>
+  },
+})
+```
+
+> **版本提醒**：如果你看到網路上（包含我 3 月的簡報）還寫著 `useCopilotAction`、`CopilotKitRemoteEndpoint`，那些都屬於 v1 舊寫法。現行套件透過 `@copilotkit/react-core/v2` 子路徑提供新版 hooks（2.0.0 仍在 rc），改用 `useFrontendTool`、`useAgent` 與 Zod；另外 v1 用來幫後端工具註冊 UI 的 `useRenderToolCall`，在 v2 改名為 `useRenderTool`（v2 的 `useRenderToolCall` 已變成底層消費 API）。若後端是自架 LangGraph + FastAPI，則改用 `ag_ui_langgraph` 的 `add_langgraph_fastapi_endpoint` 直接銜接。
+
+真正把這類 hooks 放進既有頁面後，很快會撞上兩個協定本身不會幫你決定的問題：
+
+1. **Shared State 的狀態所有權衝突**：沿用上面的日期篩選例子——假設 Agent 正在查上個月的報表，使用者這時手動把畫面日期切到本週，三秒後 Agent 的結果回來，畫面到底該顯示哪一份？AG-UI 負責把狀態同步過來，但「舊 Run 能不能覆蓋使用者的新操作、怎麼取消過期結果」，還是要由前端定衝突策略。
+2. **前端確認卡不等於安全邊界**：`confirmPublish` 只是模型「選擇」呼叫的工具，不能拿來當授權機制。像發佈、刪除、付款這類高風險操作，仍必須由後端強制驗證使用者權限、核准紀錄與重試時的冪等性。
+
+## Generative UI 不是讓 AI 自由生 HTML
+
+聊到 Agent 驅動介面，很多前端第一個反應會擔心版面失控或 XSS 風險。其實 Generative UI 不等於「讓模型當場生一堆 HTML/CSS 塞進頁面」，實務上常見的有四種做法：
+
+![Generative UI 四種實作模式](/static/images/posts/ag-ui-genui-spectrum.svg)
+
+嚴格來說，**Controlled、Declarative、Open-ended** 描述的是模型對畫面的生成自由度，而 **MCP Apps** 描述的是外部介面怎麼被嵌入與隔離，兩者屬於不同維度，因此實務上可以組合使用：
+
+- **Controlled（上線首選）**：所有元件都先寫在自家專案裡，照正常流程做型別檢查、寫測試、維持視覺一致，Agent 只決定何時叫出哪個元件並傳入資料。
+- **Declarative**：再往前一步，讓 Agent 從開發者允許的元件目錄中，用結構化 JSON 訊息組合出整塊畫面（例如把標題、圖表跟按鈕組成一張卡片），實際渲染仍交給前端原生元件。Google 在 2026 年 11 月發布 1.0 的 **A2UI** 走跨平台開放協定（支援 React、Flutter、SwiftUI），Vercel Labs 的 **`json-render`** 則是 TypeScript 生態框架（支援 React、Vue、Svelte、React Native 等多個 renderer）。
+- **MCP Apps（SEP-1865）**：由 MCP-UI 社群、OpenAI 與 Anthropic 共同推成的官方擴充標準，其實早在 2026 年 1 月底就已正式上線（我 3 月做簡報時還沒把它拆開，誤歸在 Open-ended）。像 Figma、Excalidraw、Slack、Asana 提供的 MCP Apps，是由工具方預先打包完整互動網頁，透過 `ui://` 資源跑在隔離的 iframe 裡並與平台雙向溝通——寫一次介面就能跨 Claude、ChatGPT、VS Code 等 AI 平台使用（實際能力仍受各平台權限限制），裡面甚至能直接包進 A2UI renderer。
+- **Open-ended**：真正讓模型即時生成原始 HTML/CSS/JS，需要嚴格的 sandbox 隔離，適合臨時資料視覺化或原型實驗，較少直接用在正式商業產品。
+
+## 什麼時候其實不需要 AG-UI？
+
+把整套生態拉高來看，可以拆成四層當作分析框架：後端編排（LangGraph、PydanticAI、ADK、Mastra）、傳輸協定（AG-UI 1.0）、UI 格式（A2UI、`json-render`），以及前端整合工具（CopilotKit、Vercel AI SDK、OpenAI ChatKit——其中 OpenAI Agent Builder 已於 11 月底停用，ChatKit 改走自建後端整合）。各層工具的涵蓋範圍略有重疊，並不是每一套都能任意互換。
+
+更重要的是，**不是每個 AI 功能都需要搬出 AG-UI**：
+
+| 產品需求                                 | 建議起點                |
+| ---------------------------------------- | ----------------------- |
+| 摘要、翻譯、單次內容生成                 | 一般 HTTP API           |
+| 聊天室、逐字輸出、簡單工具結果（全 TS）  | Streaming API / AI SDK  |
+| 操作自家既有頁面、多步驟確認、共享狀態   | 評估 AG-UI + CopilotKit |
+| 把自家互動工具嵌進 Claude / ChatGPT 平台 | 評估 MCP Apps           |
+| 步驟固定、欄位明確的標準操作             | 一般表單與按鈕          |
+
+## 最後回到起點：我們真的需要這個 Agent 嗎？
+
+整理完這些規格與工具後，我最大的感受是：前端接 Agent 已有足夠的工具可以開始驗證，真正容易卡住的地方反而在寫程式之前——團隊到底**真的需要哪一個 Agent**。
+
+如果要決定一個功能值不值得做成 Copilot，我現在會先問自己三個問題：步驟是不是真的無法事先寫死？它需不需要讀取或操作目前畫面？出錯時使用者能不能先確認或復原？如果原本點兩下就能做完的事，接了 Agent 卻要打三句話，那這個 Copilot 大概就不該存在。
+
+下一步，我打算挑一個確實需要多步驟探索與人工確認的具體小題目，實際做一個 Agent App 上線，把事件流、狀態衝突跟成本控制踩到的坑再整理成實作紀錄。
+
+## 參考資料
+
+- [AG-UI 1.0 官方規格](https://docs.ag-ui.com/spec/1.0/basic/index) 與 [Interrupt / Resume 模式](https://docs.ag-ui.com/spec/1.0/basic/patterns/interrupt-resume)
+- [AG-UI Dojo](https://dojo.ag-ui.com) — 官方互動式 Demo（Generative UI 與 HITL）
+- [CopilotKit v1 → v2 遷移指南](https://docs.copilotkit.ai/migrate/v2) 與 [`useHumanInTheLoop` 文件](https://docs.copilotkit.ai/reference/v2/hooks/useHumanInTheLoop)
+- [Google A2UI 1.0 發布公告](https://developers.googleblog.com/a2ui-10-build-delightful-fast-reliable-agentic-experiences/) 與 [官方網站](https://a2ui.org)
+- [json-render (Vercel Labs)](https://json-render.dev) — 多框架宣告式 UI 渲染框架
+- [MCP Apps 官方上線公告（2026-01）](https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/) 與 [ext-apps 範例庫](https://github.com/modelcontextprotocol/ext-apps)
+- [從 Chatbox 到 Copilot 原始簡報](https://github.com/abe1272001/agent-frontend-slides) — 2026 年 3 月團隊分享用的 Slidev 簡報
