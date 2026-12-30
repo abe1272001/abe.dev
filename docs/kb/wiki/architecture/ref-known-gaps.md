@@ -3,7 +3,7 @@ title: '已知缺口'
 domain: architecture
 type: reference
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-30
 sources: 4
 summary: '還沒測過、沒接上或可以清掉的東西；處理完就從這頁移除'
 tags:
@@ -13,14 +13,13 @@ watches:
   - contentlayer.config.ts
   - data/siteMetadata.ts
   - package.json
-  - app/api/og/route.tsx
 ---
 
 # 已知缺口
 
 > 還沒測過、沒接上或可以清掉的東西；處理完就從這頁移除
 
-狀態以 2026-12-29 的程式碼為準。
+狀態以 2026-12-30 的程式碼為準。
 
 ## 還沒驗證
 
@@ -30,7 +29,6 @@ watches:
 ## 寫了但沒接上
 
 - 站內搜尋：會產生 `public/search.json`，但沒有搜尋介面
-- `/api/og`：可以產圖，但沒有頁面使用
 - Mermaid：套件有安裝，外掛被註解掉
 - `siteMetadata` 裡沒有程式讀取的設定：`stickyNav`、`theme`、`siteLogo`（指向的 `logo.png` 也不存在）、giscus 的 `theme` 與 `darkTheme`、`newsletter`
 
@@ -42,7 +40,7 @@ watches:
 
 ## 相依風險
 
-2026-12-27 升級後，`pnpm audit --prod` 剩 11 個公告（0 個 critical），10 個來自 contentlayer2，1 個來自沒啟用的 rehype-mermaid。
+2026-12-27 升級後，`pnpm audit --prod` 剩 11 個公告（0 個 critical），10 個來自 contentlayer2，1 個（katex，low）來自 remark-math、rehype-katex 與沒啟用的 rehype-mermaid。
 
 ## 相關
 

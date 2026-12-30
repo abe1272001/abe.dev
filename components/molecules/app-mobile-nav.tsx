@@ -35,7 +35,7 @@ const AppMobileNav = () => {
       </button>
       <AnimatePresence>
         <motion.div
-          className="fixed top-0 left-0 z-10 block size-full bg-gray-200 opacity-95 dark:bg-gray-800"
+          className="fixed top-0 left-0 z-10 block size-full bg-paper"
           animate={isOpen ? 'open' : 'closed'}
           initial="closed"
           exit="closed"
@@ -74,7 +74,7 @@ const AppMobileNav = () => {
                 <li key={link.title} className="px-12 py-4">
                   <Link
                     href={link.href}
-                    className="text-2xl font-bold tracking-widest text-gray-900 dark:text-gray-100"
+                    className="text-2xl font-bold tracking-[-0.02em] transition-colors hover:text-accent-text"
                     onClick={toggleMenu}
                   >
                     {link.title}

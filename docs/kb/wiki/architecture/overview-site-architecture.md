@@ -3,7 +3,7 @@ title: '網站架構總覽'
 domain: architecture
 type: overview
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-30
 sources: 2
 summary: 'abechen.com 的技術組成、頁面路由、目錄分工與改東西時該去哪裡'
 tags:
@@ -35,7 +35,7 @@ watches:
 | `/projects`                   | `app/projects/page.tsx`           | 資料在 `data/projectsData.ts`                       |
 | `/about`                      | `app/about/page.tsx`              | 內容在 `data/authors/default.mdx`                   |
 | `/feed.xml`                   | `app/feed.xml/route.ts`           | 靜態產生的 RSS                                      |
-| `/api/og`                     | `app/api/og/route.tsx`            | 靜態產生的圖，目前沒有頁面引用                      |
+| `/api/og`                     | `app/api/og/route.tsx`            | 用來產生分享圖，見 [[ref-seo-metadata]]             |
 | `/sitemap.xml`、`/robots.txt` | `app/sitemap.ts`、`app/robots.ts` |                                                     |
 
 ## 要改什麼，去哪裡

@@ -3,8 +3,8 @@ title: 'SEO 與 Metadata'
 domain: architecture
 type: reference
 created: 2026-12-29
-updated: 2026-12-29
-sources: 2
+updated: 2026-12-30
+sources: 3
 summary: '標題、描述、分享圖、結構化資料、RSS 與 sitemap 的規則和位置'
 tags:
   - seo
@@ -12,6 +12,7 @@ tags:
 watches:
   - app/seo.ts
   - app/layout.tsx
+  - app/api/og/route.tsx
   - 'app/posts/[...slug]/page.tsx'
   - components/person-json-ld.tsx
   - contentlayer.config.ts
@@ -41,11 +42,18 @@ watches:
 
 ## 分享圖
 
-所有頁面（包含文章）都用 `public/static/images/og-image.png`。`/api/og` 可以產圖，但沒有接到任何頁面。
+所有頁面（包含文章）都用 `public/static/images/og-image.png`，它是 `/api/og`（`app/api/og/route.tsx`）輸出後存下來的檔案。頁面不直接引用 `/api/og`，所以改了 route 或圖上的文字，要重新存檔才會生效：
+
+1. `pnpm build`
+2. `cp .next/server/app/api/og.body public/static/images/og-image.png`
+
+- 圖上的名字、標語和網域讀自 `siteMetadata` 的 `author`、`tagline`、`siteUrl`，不要在 route 裡寫死
+- 顏色是 `app/globals.css` 淺色 token 的複本，因為 `ImageResponse` 讀不到 CSS 變數；改 token 時兩邊都要改
+- build 時會向 Google Fonts 下載圖上用到的字，沒有網路會 build 失敗
 
 ## 網域
 
-正式網域是 `abechen.com`，只設定在 `siteMetadata.siteUrl`。舊的 `abechen.net` 已不再註冊，看到它就是漏改。例外是 `/api/og` 與 `og-image.png`，圖上的網域是寫死的，換網域時要另外改。
+正式網域是 `abechen.com`，只設定在 `siteMetadata.siteUrl`。舊的 `abechen.net` 已不再註冊，看到它就是漏改。換網域後，`og-image.png` 要照上面的步驟重新存檔，圖上的網域才會更新。
 
 ## 相關
 
@@ -56,3 +64,4 @@ watches:
 
 - [PR 24](https://github.com/abe1272001/abe.dev/pull/24) — 網域改為 abechen.com
 - [PR 28](https://github.com/abe1272001/abe.dev/pull/28) — 文案、描述與結構化資料
+- [c71b2fd](https://github.com/abe1272001/abe.dev/commit/c71b2fd) — 重畫分享圖
