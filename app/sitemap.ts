@@ -1,6 +1,6 @@
 import { MetadataRoute } from 'next'
 import siteMetadata from '@/data/siteMetadata'
-import { allPosts } from 'contentlayer/generated'
+import { allPosts } from 'content-collections'
 import { slug } from 'github-slugger'
 
 export default function sitemap(): MetadataRoute.Sitemap {

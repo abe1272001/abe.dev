@@ -1,6 +1,6 @@
 import Link from 'next/link'
-import { allCoreContent, sortPosts } from '@/utils/contentlayer'
-import { allPosts } from 'contentlayer/generated'
+import { allCoreContent, sortPosts } from '@/utils/content'
+import { allPosts } from 'content-collections'
 
 import AppPostCard from '@/components/molecules/app-post-card'
 import PersonJsonLd from '@/components/person-json-ld'

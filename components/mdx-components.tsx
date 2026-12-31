@@ -1,6 +1,7 @@
+import * as runtime from 'react/jsx-runtime'
 import Image from 'next/image'
+import { runSync } from '@mdx-js/mdx'
 import type { MDXComponents } from 'mdx/types'
-import { useMDXComponent } from 'next-contentlayer2/hooks'
 
 import { CustomPre } from './mdx/Pre'
 
@@ -21,9 +22,10 @@ interface MdxProps {
 }
 
 export function MDXRenderer({ code }: MdxProps) {
-  const MDXContent = useMDXComponent(code)
+  const { default: MDXContent } = runSync(code, {
+    ...runtime,
+    baseUrl: import.meta.url,
+  })
 
-  // useMDXComponent memoizes the component by `code`, so it is stable
-  // eslint-disable-next-line react-hooks/static-components
   return <MDXContent components={mdxComponents} />
 }

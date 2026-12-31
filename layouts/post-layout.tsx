@@ -1,6 +1,6 @@
 import Link from 'next/link'
-import { CoreContent } from '@/utils/contentlayer'
-import type { Post } from 'contentlayer/generated'
+import { type CoreContent } from '@/utils/content'
+import type { Post } from 'content-collections'
 
 import { formatDate } from '@/lib/utils'
 import AppComments from '@/components/molecules/app-comments'
@@ -11,7 +11,7 @@ import ScrollTopAndComment from '@/components/scroll-top-and-comment'
 import SectionContainer from '@/components/section-container'
 
 interface PostLink {
-  path: string
+  slug: string
   title: string
 }
 
@@ -58,7 +58,7 @@ export default function PostLayout({
                 post && (
                   <Link
                     key={label}
-                    href={`/${post.path}`}
+                    href={`/posts/${post.slug}`}
                     className="line-row block py-5"
                   >
                     <span className="block text-base font-medium text-soft">

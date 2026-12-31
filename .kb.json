@@ -1,9 +1,9 @@
 {
   "root": "docs/kb",
   "synonyms": {
-    "文章": ["mdx", "contentlayer"],
+    "文章": ["mdx", "content-collections"],
     "留言": ["giscus"],
-    "動畫": ["silk", "webgl", "animation"],
+    "動畫": ["silk", "webgl", "animation", "motion"],
     "排版": ["prose", "typography", "行距"],
     "行距": ["leading"],
     "草稿": ["draft"],

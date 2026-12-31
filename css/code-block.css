@@ -1,5 +1,5 @@
 /* Code blocks. Shiki sets the colours inline at build time, see
-   contentlayer.config.ts. It wraps every line in .line, which carries the side
+   content-collections.ts. It wraps every line in .line, which carries the side
    padding so a highlighted line reaches both edges. */
 
 .prose pre {

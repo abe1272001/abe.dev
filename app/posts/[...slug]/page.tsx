@@ -2,8 +2,8 @@ import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import siteMetadata from '@/data/siteMetadata'
 import PostLayout from '@/layouts/post-layout'
-import { allCoreContent, coreContent, sortPosts } from '@/utils/contentlayer'
-import { allPosts, Post } from 'contentlayer/generated'
+import { allCoreContent, coreContent, sortPosts } from '@/utils/content'
+import { allPosts, type Post } from 'content-collections'
 
 import { MDXRenderer } from '@/components/mdx-components'
 
@@ -15,15 +15,9 @@ interface PostProps {
   params: Promise<PostParams>
 }
 
-async function getPostFromParams(params: PostParams) {
+function getPostFromParams(params: PostParams) {
   const slug = params.slug.join('/')
-  const post = allPosts.find((post) => post.slug === slug)
-
-  if (!post) {
-    null
-  }
-
-  return post
+  return allPosts.find((post) => post.slug === slug) ?? null
 }
 
 export const generateStaticParams = async (): Promise<PostParams[]> =>
@@ -34,7 +28,7 @@ export const generateStaticParams = async (): Promise<PostParams[]> =>
 export async function generateMetadata({
   params,
 }: PostProps): Promise<Metadata | undefined> {
-  const post = await getPostFromParams(await params)
+  const post = getPostFromParams(await params)
 
   if (!post) return
 
@@ -89,7 +83,7 @@ const PostPage = async ({ params }: PostProps) => {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <PostLayout content={mainContent} next={next} prev={prev}>
-        <MDXRenderer code={post.body.code} />
+        <MDXRenderer code={post.mdx} />
       </PostLayout>
     </>
   )

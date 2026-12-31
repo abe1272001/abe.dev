@@ -1,6 +1,6 @@
 import siteMetadata from '@/data/siteMetadata'
-import { allCoreContent, sortPosts } from '@/utils/contentlayer'
-import { allPosts } from 'contentlayer/generated'
+import { allCoreContent, sortPosts } from '@/utils/content'
+import { allPosts } from 'content-collections'
 
 export const dynamic = 'force-static'
 
