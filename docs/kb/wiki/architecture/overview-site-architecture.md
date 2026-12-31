@@ -3,7 +3,7 @@ title: '網站架構總覽'
 domain: architecture
 type: overview
 created: 2026-12-29
-updated: 2026-12-30
+updated: 2026-12-31
 sources: 2
 summary: 'abechen.com 的技術組成、頁面路由、目錄分工與改東西時該去哪裡'
 tags:
@@ -21,9 +21,10 @@ watches:
 
 ## 技術組成
 
-- Next.js 16（App Router）+ React 19 + Tailwind CSS 4，部署在 Vercel，網址 `https://abechen.com`
-- 內容用 MDX，由 contentlayer2 在 build 時轉成型別化資料，見 [[ref-content-pipeline]]
-- 沒有資料庫。留言用 giscus（存在 GitHub Discussions），流量用 Vercel Analytics 與 Google Analytics
+- Next.js 16（App Router、Turbopack、`typedRoutes`）+ React 19 + Tailwind CSS 4（純 CSS-first），部署在 Vercel，網址 `https://abechen.com`
+- 內容用 MDX，由 Content Collections + `@mdx-js/mdx` 在 build 時轉成型別化資料，見 [[ref-content-pipeline]]
+- 互動動畫使用 `motion`（透過 `MotionProvider` 非同步載入 `LazyMotion` `domMax`，並尊重系統減少動態偏好）
+- 沒有資料庫。留言用 giscus（存在 GitHub Discussions），流量用 Vercel Analytics（`@vercel/analytics/next`）與 Google Analytics
 
 ## 路由
 
@@ -40,14 +41,14 @@ watches:
 
 ## 要改什麼，去哪裡
 
-| 想改                               | 位置                                                                  |
-| ---------------------------------- | --------------------------------------------------------------------- |
-| 網站名稱、描述、社群連結、留言設定 | `data/siteMetadata.ts`                                                |
-| 選單                               | `data/headerNavLinks.ts`                                              |
-| 顏色、行距、全站樣式               | `app/globals.css`，見 [[single-line-design]]                          |
-| 文章排版（prose）                  | `tailwind.config.js` 的 `typography` 與 `app/globals.css` 的 `.prose` |
-| MDX 可用元件                       | `components/mdx-components.tsx`                                       |
-| 首頁動畫                           | `components/silk/`，見 [[silk-animation]]                             |
+| 想改                               | 位置                                                    |
+| ---------------------------------- | ------------------------------------------------------- |
+| 網站名稱、描述、社群連結、留言設定 | `data/siteMetadata.ts`                                  |
+| 選單                               | `data/headerNavLinks.ts`                                |
+| 顏色、行距、全站樣式、文章排版     | `app/globals.css`，見 [[single-line-design]]            |
+| MDX 可用元件                       | `components/mdx-components.tsx`                         |
+| 複雜互動動畫設定                   | `components/motion-provider.tsx`（使用 `motion/react-m`）|
+| 首頁動畫                           | `components/silk/`，見 [[silk-animation]]               |
 
 ## 環境變數
 
