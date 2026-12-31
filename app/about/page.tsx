@@ -1,6 +1,6 @@
 import AuthorLayout from '@/layouts/author-layout'
 import { genPageMetadata } from 'app/seo'
-import { allAuthors, Author } from 'contentlayer/generated'
+import { allAuthors, type Author } from 'content-collections'
 
 import { MDXRenderer } from '@/components/mdx-components'
 import PersonJsonLd from '@/components/person-json-ld'
@@ -18,7 +18,7 @@ const Page = () => {
     <>
       <PersonJsonLd />
       <AuthorLayout author={author}>
-        <MDXRenderer code={author.body.code} />
+        <MDXRenderer code={author.mdx} />
       </AuthorLayout>
     </>
   )

@@ -1,6 +1,7 @@
 @import 'tailwindcss';
+@plugin '@tailwindcss/typography';
 
-@config '../tailwind.config.js';
+@custom-variant dark (&:where(.dark, .dark *));
 
 /* One style for the whole site: black, white, one pink, and a line that runs
    through every page. */
@@ -34,6 +35,13 @@
   --color-code: var(--code);
   --leading-display: 0.98;
   --leading-title: 1.18;
+  --font-sans:
+    var(--font-roboto), var(--font-noto-sans-tc), 'PingFang TC', ui-sans-serif,
+    system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    'Segoe UI Symbol', 'Noto Color Emoji';
+  --font-mono:
+    var(--font-roboto-mono), ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, 'Liberation Mono', 'Courier New', monospace;
 }
 
 /*
@@ -114,6 +122,21 @@
   }
 }
 
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.page-enter {
+  animation: page-enter 0.38s ease-in-out both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
@@ -121,6 +144,10 @@
 
   .line-row::before {
     transition: none;
+  }
+
+  .page-enter {
+    animation: none;
   }
 }
 
@@ -173,6 +200,9 @@
 /* Articles */
 
 .prose {
+  font-size: 1.1875rem;
+  line-height: 1.9;
+  max-width: 40em;
   --tw-prose-body: var(--ink);
   --tw-prose-headings: var(--ink);
   --tw-prose-links: var(--accent-text);
@@ -186,6 +216,44 @@
   --tw-prose-code: var(--accent-text);
   --tw-prose-th-borders: var(--line);
   --tw-prose-td-borders: var(--line);
+}
+
+.prose :where(a):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  text-underline-offset: 0.25em;
+  text-decoration-thickness: 1px;
+}
+
+.prose
+  :where(a):not(:where([class~='not-prose'], [class~='not-prose'] *)):hover {
+  text-decoration-thickness: 3px;
+}
+
+.prose
+  :where(h1, h2, h3):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.35;
+}
+
+.prose
+  :where(blockquote):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  font-style: normal;
+  font-weight: 400;
+}
+
+.prose :where(code):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  font-weight: 400;
+}
+
+.prose
+  :where(code):not(
+    :where([class~='not-prose'], [class~='not-prose'] *)
+  )::before,
+.prose
+  :where(code):not(
+    :where([class~='not-prose'], [class~='not-prose'] *)
+  )::after {
+  content: none;
 }
 
 /* A `#` heading keeps its h1 size even though it renders as an h2 */

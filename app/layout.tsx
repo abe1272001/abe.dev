@@ -4,11 +4,12 @@ import '@/css/code-block.css'
 import type { Metadata } from 'next'
 import { Noto_Sans_TC, Roboto, Roboto_Mono } from 'next/font/google'
 import siteMetadata from '@/data/siteMetadata'
-import { Analytics as VercelAnalytics } from '@vercel/analytics/react'
+import { Analytics as VercelAnalytics } from '@vercel/analytics/next'
 import { Analytics, AnalyticsConfig } from 'analytics'
 
 import { Footer } from '@/components/footer'
 import Header from '@/components/header'
+import { MotionProvider } from '@/components/motion-provider'
 import { TailwindIndicator } from '@/components/tailwind-indicator'
 import { ThemeProvider } from '@/components/theme-provider'
 
@@ -128,12 +129,14 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <div className="flex min-h-svh flex-col">
-            <Header />
-            <main className="flex-1 overflow-x-clip">{children}</main>
-            <Footer />
-          </div>
-          <TailwindIndicator />
+          <MotionProvider>
+            <div className="flex min-h-svh flex-col">
+              <Header />
+              <main className="flex-1 overflow-x-clip">{children}</main>
+              <Footer />
+            </div>
+            <TailwindIndicator />
+          </MotionProvider>
         </ThemeProvider>
         <VercelAnalytics />
         <Analytics

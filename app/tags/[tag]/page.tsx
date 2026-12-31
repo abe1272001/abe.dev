@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { allCoreContent, sortPosts } from '@/utils/contentlayer'
+import { allCoreContent, sortPosts } from '@/utils/content'
 import { genPageMetadata } from 'app/seo'
-import { allPosts } from 'contentlayer/generated'
+import { allPosts } from 'content-collections'
 import { slug } from 'github-slugger'
 
 import AppPageTitle from '@/components/molecules/app-page-title'

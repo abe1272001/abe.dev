@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { genPageMetadata } from '@/app/seo'
-import { allCoreContent } from '@/utils/contentlayer'
-import { allPosts } from 'contentlayer/generated'
+import { allCoreContent } from '@/utils/content'
+import { allPosts } from 'content-collections'
 import { slug } from 'github-slugger'
 
 import AppPageTitle from '@/components/molecules/app-page-title'

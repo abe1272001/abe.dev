@@ -1,6 +1,6 @@
 import { ReactNode } from 'react'
 import Image from 'next/image'
-import type { Author } from 'contentlayer/generated'
+import type { Author } from 'content-collections'
 
 import AppPageTitle from '@/components/molecules/app-page-title'
 import SectionContainer from '@/components/section-container'

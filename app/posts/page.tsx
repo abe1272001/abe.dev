@@ -1,6 +1,6 @@
-import { allCoreContent, sortPosts } from '@/utils/contentlayer'
+import { allCoreContent, sortPosts } from '@/utils/content'
 import { genPageMetadata } from 'app/seo'
-import { allPosts } from 'contentlayer/generated'
+import { allPosts } from 'content-collections'
 
 import AppPageTitle from '@/components/molecules/app-page-title'
 import AppPostCard from '@/components/molecules/app-post-card'

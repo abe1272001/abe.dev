@@ -1,6 +1,6 @@
 import Link from 'next/link'
-import { CoreContent } from '@/utils/contentlayer'
-import { Post } from 'contentlayer/generated'
+import { type CoreContent } from '@/utils/content'
+import type { Post } from 'content-collections'
 
 import { formatDate } from '@/lib/utils'
 import AppPostTags from '@/components/molecules/app-post-tags'
@@ -24,7 +24,7 @@ export default function AppPostCard({ post, heading: Heading = 'h2' }: Props) {
           <Heading className="text-[clamp(1.4375rem,2.5vw,1.875rem)] leading-snug font-bold tracking-[-0.02em]">
             {/* The link covers the whole row; tags sit above it */}
             <Link
-              href={`/${post.path}`}
+              href={`/posts/${post.slug}`}
               className="after:absolute after:inset-0"
             >
               {post.title}

@@ -9,7 +9,7 @@ import { defineConfig, globalIgnores } from 'eslint/config'
 export default defineConfig([
   globalIgnores([
     '.next/**',
-    '.contentlayer/**',
+    '.content-collections/**',
     'node_modules/**',
     'dist/**',
     'build/**',
@@ -47,7 +47,7 @@ export default defineConfig([
       'react-hooks/exhaustive-deps': 'warn',
       'tailwindcss/no-custom-classname': [
         'warn',
-        { whitelist: ['no-scrollbar'] },
+        { whitelist: ['no-scrollbar', 'page-enter'] },
       ],
       'tailwindcss/classnames-order': 'off', // Respect prettier-plugin-tailwindcss order
     },
