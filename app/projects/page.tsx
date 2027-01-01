@@ -15,7 +15,7 @@ export default function ProjectsPage() {
     <SectionContainer>
       <AppPageTitle>Projects</AppPageTitle>
       <ul className="mt-12">
-        {projectsData.map(({ title, description, date, href }) => (
+        {projectsData.map(({ title, description, date, href, linkLabel }) => (
           <li
             key={href}
             className="line-row flex flex-col gap-x-8 gap-y-2 pt-8 pb-9 md:flex-row"
@@ -39,7 +39,7 @@ export default function ProjectsPage() {
               </h2>
               <p className="mt-2 text-soft">{description}</p>
               <p className="mt-2 text-base font-medium text-accent-text">
-                GitHub
+                {linkLabel ?? 'GitHub'}
               </p>
             </div>
           </li>
