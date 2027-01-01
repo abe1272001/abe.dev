@@ -4,7 +4,7 @@ Abe Chen（陳偉信）的個人網站，分享我的想法和技術知識。
 
 網站：https://abechen.com
 
-使用 Next.js、React、Tailwind CSS、Contentlayer 和 WebGL，部署在 Vercel。
+使用 Next.js、React、Tailwind CSS、Content Collections 和 WebGL，部署在 Vercel。
 
 ## 本機啟動
 
