@@ -43,7 +43,7 @@ const isProduction = process.env.NODE_ENV === 'production'
  * or proxied version of the script by providing the `src` / `apiHost` props.
  *
  * Note: If you want to use an analytics provider you have to add it to the
- * content security policy in the `next.config.js` file.
+ * content security policy in the `next.config.ts` file.
  * @param {AnalyticsProps} { analytics }
  * @return {*}
  */
