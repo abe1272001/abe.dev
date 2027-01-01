@@ -3,7 +3,7 @@ title: '已知缺口'
 domain: architecture
 type: reference
 created: 2026-12-29
-updated: 2026-12-31
+updated: 2027-01-02
 sources: 4
 summary: '還沒測過、沒接上或可以清掉的東西；處理完就從這頁移除'
 tags:
@@ -19,7 +19,7 @@ watches:
 
 > 還沒測過、沒接上或可以清掉的東西；處理完就從這頁移除
 
-狀態以 2026-12-31 的程式碼為準。
+狀態以 2027-01-02 的程式碼為準。
 
 ## 還沒驗證
 
@@ -28,7 +28,7 @@ watches:
 
 ## 寫了但沒接上
 
-- `siteMetadata` 裡沒有程式讀取的設定：`stickyNav`、`theme`、`siteLogo`（指向的 `logo.png` 也不存在）、giscus 的 `theme` 與 `darkTheme`、`newsletter`、`search`（kbar 設定）
+- `siteMetadata` 裡沒有程式讀取的設定：`stickyNav`、`theme`、giscus 的 `theme` 與 `darkTheme`、`newsletter`、`search`（kbar 設定）
 
 ## 相依風險
 
